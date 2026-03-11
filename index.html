@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUVETTE ESTSB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="page active">
+        <div class="login-left">
+            <div class="brand-badge">
+                <div class="logo-icon"><img src="logo_estsb.png" alt="ESTSB Logo"
+                        onerror="this.parentNode.innerHTML='<span style=font-size:1.2rem;font-weight:800;color:#e63946>EST</span>'">
+                </div>
+                <div class="logo-text">BUVETTE<br><small>ESTSB Sidi Bennour</small></div>
+            </div>
+            <div class="login-left-overlay">
+                <h1>welcome<br><span>Buvette ESTSB</span></h1>
+                <p>école Supérieure de Technologie-Sidi Bennour. Cette idée est proposée par un groupe d’étudiantes en
+                    génie informatique..
+                </p>
+            </div>
+        </div>
+        <div class="login-right">
+            <h2>BUVETTE ESTSB</h2>
+            <p class="sub">Gérez votre établissement en toute simplicité</p>
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Connexion</button>
+                <button class="tab-btn" onclick="switchTab('register')">Créer un compte</button>
+            </div>
+            <!-- Login Form -->
+            <div id="loginForm" style="width:100%">
+                <div class="form-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="loginUser" placeholder="Nom d'utilisateur">
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPass" placeholder="Mot de passe">
+                </div>
+                <div id="loginError" class="error-msg"><i class="fas fa-exclamation-circle"></i> Identifiants incorrects
+                </div>
+                <button class="btn-main" onclick="doLogin()" style="margin-top:16px">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </button>
+                <div class="divider">ou continuer avec</div>
+                <div class="social-btns">
+                    <button class="social-btn"><i class="fab fa-facebook"></i> Facebook</button>
+                    <button class="social-btn"><i class="fab fa-google"></i> Google</button>
+                </div>
+            </div>
+            <!-- Register Form -->
+            <div id="registerForm" style="width:100%;display:none">
+                <div class="form-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="regUser" placeholder="Nom d'utilisateur">
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="regEmail" placeholder="Email">
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="regPass" placeholder="Mot de passe">
+                </div>
+                <button class="btn-main" onclick="doRegister()">
+                    <i class="fas fa-user-plus"></i> Créer mon compte
+                </button>
+                <div class="divider">ou continuer avec</div>
+                <div class="social-btns">
+                    <button class="social-btn"><i class="fab fa-facebook"></i> Facebook</button>
+                    <button class="social-btn"><i class="fab fa-google"></i> Google</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- APP PAGE -->
+    <div id="appPage" class="page">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon"><img src="logo_estsb.png" alt="ESTSB"
+                        onerror="this.parentNode.innerHTML='<b style=color:#e63946>EST</b>'"></div>
+                <div class="logo-text">BUVETTE<small>EST Sidi Bennour</small></div>
+            </div>
+            <div class="nav-section">Principal</div>
+            <div class="nav-item active" onclick="showSection('dashboard',this)">
+                <i class="fas fa-th-large"></i> Tableau de bord
+            </div>
+            <div class="nav-item" onclick="showSection('menu',this)">
+                <i class="fas fa-utensils"></i> Menu
+            </div>
+            <div class="nav-item" onclick="showSection('orders',this)">
+                <i class="fas fa-receipt"></i> Commandes
+                <span class="badge"
+                    style="position:static;margin-left:auto;width:20px;height:20px;font-size:0.65rem">4</span>
+            </div>
+            <div class="nav-section">Outils</div>
+            <div class="nav-item" onclick="openCart()">
+                <i class="fas fa-shopping-cart"></i> Panier
+                <span id="cartCount" class="badge"
+                    style="position:static;margin-left:auto;width:20px;height:20px;font-size:0.65rem">0</span>
+            </div>
+            <div class="nav-item" onclick="showSection('stats',this)">
+                <i class="fas fa-chart-bar"></i> Statistiques
+            </div>
+            <div class="nav-item" onclick="showSection('settings',this)">
+                <i class="fas fa-cog"></i> Paramétres
+            </div>
+            <div class="sidebar-bottom">
+                <div class="user-card" onclick="confirmLogout()">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <div class="user-info">
+                        <div class="name" id="userName">Admin</div>
+                        <div class="role">Gérant</div>
+                    </div>
+                    <i class="fas fa-sign-out-alt" style="color:var(--sub);margin-left:auto"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Topbar -->
+            <div class="topbar">
+                <div>
+                    <h1 id="sectionTitle">Tableau de bord</h1>
+                    <p style="color:var(--sub);font-size:0.85rem;margin-top:4px" id="sectionDate"></p>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <i class="fas fa-search" style="color:var(--sub)"></i>
+                        <input type="text" placeholder="Rechercher...">
+                    </div>
+                    <div class="icon-btn" onclick="openCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cartBadge">0</span>
+                    </div>
+                    <div class="icon-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DASHBOARD SECTION -->
+            <div id="sec-dashboard" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="stat-value">142 500</div>
+                        <div class="stat-label">Recettes du jour (DH)</div>
+                        <div class="stat-change up"><i class="fas fa-arrow-up"></i> +12% depuis hier</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-receipt"></i></div>
+                        <div class="stat-value">87</div>
+                        <div class="stat-label">Commandes aujourd'hui</div>
+                        <div class="stat-change up"><i class="fas fa-arrow-up"></i> +8% depuis hier</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-value">234</div>
+                        <div class="stat-label">Clients servis</div>
+                        <div class="stat-change up"><i class="fas fa-arrow-up"></i> +5% ce mois</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-utensils"></i></div>
+                        <div class="stat-value">32</div>
+                        <div class="stat-label">Articles au menu</div>
+                        <div class="stat-change down"><i class="fas fa-arrow-down"></i> -2 ruptures</div>
+                    </div>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-title">Derniéres commandes</div>
+                        <div class="card-sub">Commandes récentes de la journée</div>
+                        <div class="order-list" id="orderList"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Articles populaires</div>
+                        <div class="card-sub">Les plus commandés</div>
+                        <div class="popular-list" id="popularList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MENU SECTION -->
+            <div id="sec-menu" class="section">
+                <div class="menu-header">
+                    <div>
+                        <div style="color:var(--sub);font-size:0.85rem">32 articles disponibles</div>
+                    </div>
+                    <button class="btn-main" style="width:auto;padding:10px 20px"
+                        onclick="showToast('Fonctionnalité à venir!')">
+                        <i class="fas fa-plus"></i> Ajouter un article
+                    </button>
+                </div>
+                <div class="cat-tabs" id="catTabs"></div>
+                <div class="menu-grid" id="menuGrid"></div>
+            </div>
+
+            <!-- ORDERS SECTION -->
+            <div id="sec-orders" class="section">
+                <div class="orders-filters">
+                    <button class="filter-btn active" onclick="filterOrders('all',this)">Toutes</button>
+                    <button class="filter-btn" onclick="filterOrders('completed',this)">Complétées</button>
+                    <button class="filter-btn" onclick="filterOrders('pending',this)">En attente</button>
+                    <button class="filter-btn" onclick="filterOrders('cancelled',this)">Annulées</button>
+                </div>
+                <div class="orders-table">
+                    <div class="table-head">
+                        <span>#</span><span>Client</span><span>Articles</span><span>Total</span><span>Statut</span><span>Heure</span>
+                    </div>
+                    <div id="ordersTable"></div>
+                </div>
+            </div>
+
+            <!-- STATS SECTION -->
+            <div id="sec-stats" class="section">
+                <div class="card">
+                    <div class="card-title">Statistiques</div>
+                    <div class="card-sub">Section en cours de construction</div>
+                    <p style="color:var(--sub)">Diagrammes et données viendront ici...</p>
+                </div>
+            </div>
+
+            <!-- SETTINGS SECTION -->
+            <div id="sec-settings" class="section">
+                <div class="card">
+                    <div class="card-title">Paramètres</div>
+                    <div class="card-sub">Section en cours de construction</div>
+                    <p style="color:var(--sub)">Options de configuration viendront ici...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Panel -->
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            <div class="cart-title"><i class="fas fa-shopping-cart"></i> Panier</div>
+            <button class="close-btn" onclick="closeCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-summary" id="cartSummary"></div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+    <!-- Logout Modal -->
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal">
+            <div class="modal-icon">OUT</div>
+            <h3>Se déconnecter</h3>
+            <p>Vous allez quitter votre session. Voulez-vous vraiment vous déconnecter de BUVETTE ESTSB ?</p>
+            <div class="modal-btns">
+                <button class="btn-sec" onclick="closeModal()">Annuler</button>
+                <button class="btn-main" style="flex:1" onclick="doLogout()">Déconnecter</button>
+            </div>
+        </div>
+    </div>
+    <!-- Order Success Modal -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal">
+            <div class="modal-icon">out</div>
+            <h3>Commande confirmée!</h3>
+            <p>Votre commande a été enregistrée avec succès. Numéro: <strong id="orderNum">#1099</strong></p>
+            <div class="modal-btns">
+                <button class="btn-main" style="flex:1" onclick="closeOrderModal()">OK, continuons!</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
