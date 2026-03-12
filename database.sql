@@ -79,3 +79,55 @@ INSERT INTO products (category_id, name, description, price, image_url, badge) V
 (2, "Sandwich omelette", "Sandwich omelette nature et fromage", 8, "https://images.unsplash.com/photo-1628198759083-d5d852028686?w=400&q=80", "new"),
 (3, "Frites", "Portion de frites dorées", 7, "https://images.unsplash.com/photo-1576107232684-1279f390859f?w=400&q=80", ""),
 (1, "Eau", "Bouteille d'eau fraîche", 2, "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?w=400&q=80", "");
+
+-- ========== MESSAGES TABLE ==========
+CREATE TABLE IF NOT EXISTS messages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sender_id INT,
+    receiver_id INT,
+    content TEXT,
+    type ENUM('text','audio','image') DEFAULT 'text',
+    audio_url VARCHAR(255) NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (sender_id) REFERENCES users(id),
+    FOREIGN KEY (receiver_id) REFERENCES users(id)
+);
+
+-- ========== FEEDBACK TABLE ==========
+CREATE TABLE IF NOT EXISTS feedback (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    product_id INT NULL,
+    rating INT NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    comment TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (product_id) REFERENCES products(id)
+);
+
+-- ========== CONTACTS TABLE ==========
+CREATE TABLE IF NOT EXISTS contacts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    contact_user_id INT,
+    nickname VARCHAR(100),
+    UNIQUE KEY unique_contact (user_id, contact_user_id),
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (contact_user_id) REFERENCES users(id)
+);
+
+-- ========== USER LANGUAGE TABLE ==========
+CREATE TABLE IF NOT EXISTS user_language (
+    user_id INT PRIMARY KEY,
+    lang ENUM('fr','en','ar') DEFAULT 'fr',
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+-- ========== ADDRESS COLUMN ==========
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS address VARCHAR(255) NULL;
+
+-- ========== SAMPLE FEEDBACK DATA ==========
+INSERT IGNORE INTO feedback (user_id, product_id, rating, comment) VALUES
+(1, 3, 5, 'Très bon sandwich, je recommande !'),
+(1, 1, 4, 'Le jus est frais, parfait pour la pause.');
+
