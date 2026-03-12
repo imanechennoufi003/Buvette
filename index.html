@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buvette ESTSB - Khadyo Style</title>
-    <!-- Use Outfit or Inter for clean modern typography -->
+    <title>Buvette ESTSB - Bit Bite</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
@@ -13,195 +12,430 @@
 
 <body>
 
-    <!-- LOGIN PAGE DARK STYLE -->
-    <!-- LOGIN PAGE LIGHT STYLE -->
-    <div id="loginPage" class="page active login-split">
-        <div class="login-left">
-            <div class="login-panel">
-                <div class="login-logo-top">
-                    <img src="logo_bringoes.png" alt="Bringoes" style="height: 60px" onerror="this.outerHTML='<h2 style=\'color:#b01e23;font-weight:800;font-size:2rem\'>Bring<span style=\'color:#555;font-size:1.8rem\'>oes</span></h2>'">
+    <!-- ========== LOGIN PAGE ========== -->
+    <div id="loginPage" class="page active">
+        <div class="lp-left">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&q=80" alt="Burger" class="lp-bg-img">
+            <div class="lp-overlay">
+                <div class="lp-brand">
+                    <div class="lp-est-badge">EST</div>
+                    <div class="lp-brand-text">
+                        <strong>BUVETTE</strong>
+                        <span>ESTSB Sidi Bennour</span>
+                    </div>
                 </div>
-                
-                <h2>Sign up your account</h2>
-                <p class="login-subtext">Welcome back! Login With Email</p>
-                
-                <div class="form-group-login">
-                    <input type="text" id="loginEmail" placeholder="Number or email address">
-                </div>
-                
-                <div class="form-group-login">
-                    <input type="password" id="loginPass" placeholder="Password">
-                </div>
-                
-                <div class="form-group-login">
-                    <input type="password" id="loginPassConfirm" placeholder="Confirm password">
-                </div>
-                
-                <div class="form-group-terms">
-                    <input type="checkbox" id="termsCheck" checked>
-                    <label for="termsCheck">Agree terms & policy</label>
-                </div>
-                
-                <button class="btn-signin" onclick="doLogin()">Login</button>
-                
-                <div class="divider">Or select method to log in</div>
-                
-                <div class="social-logins">
-                    <button class="btn-socialtext btn-google"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google"> Google</button>
-                    <button class="btn-socialtext btn-facebook"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/2021_Facebook_icon.svg" alt="Facebook"> Facebook</button>
-                </div>
-                
-                <div class="register-link">
-                    Do you have an account? <a href="#">Login</a>
+                <div class="lp-welcome">
+                    <h1>Bienvenue &Agrave; la<br><span class="lp-red">Buvette ESTSB</span></h1>
+                    <p>École Supérieure de Technologie-Sidi Bennour. Cette idée est proposée par un groupe d'étudiants en génie informatique..</p>
                 </div>
             </div>
         </div>
-        <div class="login-right-img">
-            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=80" alt="Burger Collage">
-            <div class="img-dots">
-                <span class="dot"></span>
-                <span class="dot active"></span>
-                <span class="dot"></span>
+
+        <div class="lp-right">
+            <div class="lp-panel">
+                <div class="lp-panel-header">
+                    <h2>BUVETTE ESTSB</h2>
+                    <p>Gérez votre établissement en toute simplicité</p>
+                </div>
+
+                <div class="lp-tabs">
+                    <button class="lp-tab" id="tabConnex" onclick="switchTab('connexion')">Connexion</button>
+                    <button class="lp-tab active" id="tabCreate" onclick="switchTab('create')">Créer un<br>compte</button>
+                </div>
+
+                <!-- Sign up form -->
+                <div id="formCreate" class="lp-form">
+                    <div class="lp-input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="regName" placeholder="Nom d'utilisateur">
+                    </div>
+                    <div class="lp-input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="regEmail" placeholder="Email">
+                    </div>
+                    <div class="lp-input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="regPass" placeholder="Mot de passe">
+                    </div>
+                    <button class="lp-btn-primary" onclick="doRegister()">
+                        <i class="fas fa-user-plus"></i> Créer mon compte
+                    </button>
+                </div>
+
+                <!-- Login form -->
+                <div id="formConnex" class="lp-form" style="display:none">
+                    <div class="lp-input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="loginUser" placeholder="Nom d'utilisateur">
+                    </div>
+                    <div class="lp-input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPass" placeholder="Mot de passe">
+                    </div>
+                    <button class="lp-btn-primary" onclick="doLogin()">
+                        <i class="fas fa-sign-in-alt"></i> Se connecter
+                    </button>
+                </div>
+
+                <div class="lp-divider">ou continuer avec</div>
+
+                <div class="lp-social">
+                    <button class="lp-social-btn">
+                        <i class="fab fa-facebook-f" style="color:#1877f2"></i> Facebook
+                    </button>
+                    <button class="lp-social-btn">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="G" style="width:18px"> Google
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- APP PAGE KHADYO STYLE -->
+    <!-- ========== APP PAGE ========== -->
     <div id="appPage" class="page">
-        <!-- Top Navbar -->
-        <header class="navbar">
-            <div class="logo">
-                <img src="logo_bitbite.png" alt="Bit Bite" class="app-logo" style="height: 60px;" onerror="this.outerHTML='<h2 style=\'color:black\'>Bit <span style=\'color:#cf2e2e\'>Bite</span></h2>'">
-            </div>
-            <nav class="nav-links">
-                <a href="#" class="active">Home</a>
-                <a href="#">Menu</a>
-                <a href="#">Services</a>
-                <a href="#">Contact</a>
-            </nav>
-            <div class="nav-actions">
-                <i class="fas fa-search"></i>
-                <div class="cart-icon-wrapper" onclick="openCart()">
-                    <i class="fas fa-shopping-cart"></i>
-                    <span id="cartCount" class="badge">0</span>
-                </div>
-            </div>
-        </header>
+        <div class="app-layout">
 
-        <!-- Hero Section -->
-        <section class="hero-section">
-            <div class="hero-content">
-                <div class="welcome-text">Welcome</div>
-                <h1 class="hero-title">Enjoy Your<br><span class="text-red">Delicious</span> Food</h1>
-                <p class="hero-subtitle">We will deliver your food within 30 minutes in your town. If we would fail, we will give the food free.</p>
-                <div class="hero-buttons">
-                    <button class="btn-primary">Order Now</button>
-                    <button class="btn-play"><i class="fas fa-play"></i></button>
+            <!-- Slim Icon Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-logo">
+                    <img src="logo_bitbite.png" alt="Bit Bite" onerror="this.outerHTML='<div class=\'bb-logo-sm\'>w</div>'">
                 </div>
-                
-                <div class="hero-thumbnails">
-                    <div class="thumb-card">
-                        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=100&q=80" alt="Roast">
-                        <div class="thumb-info">
-                            <p>Spicy Roast</p>
-                            <p class="thumb-price">56$ <i class="fas fa-plus-circle text-red"></i></p>
-                        </div>
-                    </div>
-                    <div class="thumb-card">
-                        <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=100&q=80" alt="Drumstick">
-                        <div class="thumb-info">
-                            <p>Drumstick</p>
-                            <p class="thumb-price">56$ <i class="fas fa-plus-circle text-red"></i></p>
-                        </div>
-                    </div>
-                    <div class="thumb-card">
-                        <img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=100&q=80" alt="Chicken">
-                        <div class="thumb-info">
-                            <p>Chicken Boti</p>
-                            <p class="thumb-price">56$ <i class="fas fa-plus-circle text-red"></i></p>
-                        </div>
-                    </div>
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" onclick="setNav(this,'dashboard')" title="Dashboard">
+                        <i class="fas fa-th-large"></i>
+                    </a>
+                    <a href="#" class="nav-item" onclick="setNav(this,'orders')" title="Food Order">
+                        <i class="fas fa-receipt"></i>
+                    </a>
+                    <a href="#" class="nav-item" onclick="setNav(this,'feedback')" title="Feedback">
+                        <i class="fas fa-comment-dots"></i>
+                    </a>
+                    <a href="#" class="nav-item" onclick="setNav(this,'messages')" title="Messages">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="#" class="nav-item" onclick="setNav(this,'history')" title="Order History">
+                        <i class="fas fa-history"></i>
+                    </a>
+                    <a href="#" class="nav-item" onclick="setNav(this,'payment')" title="Payment">
+                        <i class="fas fa-credit-card"></i>
+                    </a>
+                    <a href="#" class="nav-item" onclick="setNav(this,'custom')" title="Customization">
+                        <i class="fas fa-sliders-h"></i>
+                    </a>
+                </nav>
+                <div class="sidebar-footer">
+                    <div class="user-avatar" title="Profile"><i class="fas fa-user"></i></div>
+                    <button class="logout-btn" title="Logout" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i></button>
                 </div>
-            </div>
-            
-            <div class="hero-graphics">
-                <img class="main-burger" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Delicious Burger" style="border-radius:30px; transform: rotate(-5deg); box-shadow: 0 20px 40px rgba(0,0,0,0.15);">
-                
-                <div class="delivery-features">
-                    <div class="feature-item">
-                        <div class="feature-icon"><i class="fas fa-motorcycle"></i></div>
-                        <div>
-                            <h4>Fast delivery</h4>
-                            <p>Promise to deliver within 30 mins</p>
-                        </div>
-                    </div>
-                    <div class="feature-item">
-                        <div class="feature-icon"><i class="fas fa-box"></i></div>
-                        <div>
-                            <h4>Pick up</h4>
-                            <p>Pickup delivery within 30 mins</p>
-                        </div>
-                    </div>
-                    <div class="feature-item">
-                        <div class="feature-icon"><i class="fas fa-utensils"></i></div>
-                        <div>
-                            <h4>Dine in</h4>
-                            <p>Enjoy your food fresh crispy and hot</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+            </aside>
 
-        <!-- Banners Section -->
-        <section class="promo-banners">
-            <div class="banner large-banner" style="background-image: url('https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?w=800&q=80');">
-                <div class="banner-overlay">
-                    <h2>Buy 2<br>Get 1 free</h2>
-                    <a href="#">VIEW PACKAGES ></a>
-                </div>
-            </div>
-            <div class="banner-column">
-                <div class="banner small-banner" style="background-image: url('https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=600&q=80');">
-                    <div class="banner-overlay" style="justify-content: flex-end; align-items: flex-end; padding: 20px;">
-                        <a href="#" style="font-size: 0.8rem;">VIEW DETAILS ></a>
+            <!-- Main Content -->
+            <main class="app-main">
+                <!-- Welcome Header -->
+                <div class="welcome-header">
+                    <div class="welcome-title">
+                        <h2>Welcome, <span id="sidebarUser">Guest</span></h2>
+                        <p>Discover whatever you need easily</p>
                     </div>
-                </div>
-                <div class="banner small-banner" style="background-image: url('https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80');">
-                    <div class="banner-overlay" style="justify-content: flex-end; align-items: flex-end; padding: 20px;">
-                        <a href="#" style="font-size: 0.8rem;">VIEW DETAILS ></a>
+                    <div class="topbar-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search product..." id="searchInput" oninput="filterProducts()">
                     </div>
+                    <button class="filter-btn" title="Filter"><i class="fas fa-sliders-h"></i></button>
                 </div>
-            </div>
-        </section>
 
-        <!-- Best Products Section -->
-        <section class="best-products">
-            <div class="section-header">
-                <h2><span class="text-red">Best</span> Products</h2>
-                <a href="#" class="view-all">VIEW ALL <i class="fas fa-caret-down"></i></a>
-            </div>
-            <div class="products-grid" id="productsGrid">
-                <!-- Products will be dynamically generated here -->
-            </div>
-        </section>
+                <!-- DASHBOARD VIEW -->
+                <div id="view-dashboard" class="app-view active">
+                    <!-- Categories -->
+                    <section class="categories-section">
+                        <div class="categories-list" id="categoriesList">
+                            <button class="cat-btn active" onclick="filterCategory(this,'all')">
+                                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=100&q=80" alt=""></div>
+                                All
+                            </button>
+                            <button class="cat-btn" onclick="filterCategory(this,'burger')">
+                                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=100&q=80" alt=""></div>
+                                Burger
+                            </button>
+                            <button class="cat-btn" onclick="filterCategory(this,'pizza')">
+                                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=100&q=80" alt=""></div>
+                                Pizza
+                            </button>
+                            <button class="cat-btn" onclick="filterCategory(this,'chicken')">
+                                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=100&q=80" alt=""></div>
+                                Chicken
+                            </button>
+                            <button class="cat-btn" onclick="filterCategory(this,'fries')">
+                                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=100&q=80" alt=""></div>
+                                Frites
+                            </button>
+                            <button class="cat-btn" onclick="filterCategory(this,'drink')">
+                                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=100&q=80" alt=""></div>
+                                Boisson
+                            </button>
+                            <button class="cat-btn" onclick="filterCategory(this,'donut')">
+                                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?w=100&q=80" alt=""></div>
+                                Dessert
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Tabs: Popular / Recent -->
+                    <div class="prod-tabs">
+                        <button class="prod-tab active">Popular</button>
+                        <button class="prod-tab">Recent</button>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- OTHER VIEWS (Placeholders) -->
+                <div id="view-orders" class="app-view hidden-view">
+                    <div class="placeholder-content">
+                        <i class="fas fa-receipt"></i>
+                        <h3>Food Orders</h3>
+                        <p>Track your ongoing food orders here.</p>
+                    </div>
+                </div>
+
+                <div id="view-feedback" class="app-view hidden-view">
+                    <div class="placeholder-content">
+                        <i class="fas fa-comment-dots"></i>
+                        <h3>Feedback</h3>
+                        <p>Read customer reviews and submit your own feedback.</p>
+                    </div>
+                </div>
+
+                <div id="view-messages" class="app-view hidden-view">
+                    <!-- Chat Sidebar -->
+                    <div class="chat-sidebar">
+                        <div class="chat-sidebar-header">
+                            <h2>Messages (20)</h2>
+                            <button class="btn-create-new">+ Create New</button>
+                        </div>
+                        <div class="chat-search">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search Message">
+                        </div>
+
+                        <div class="chat-users-active">
+                            <h4>Active</h4>
+                            <div class="active-users-list">
+                                <div class="active-user"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&q=80" alt=""><span class="status-dot"></span></div>
+                                <div class="active-user"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=50&q=80" alt=""><span class="status-dot"></span></div>
+                                <div class="active-user"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&q=80" alt=""><span class="status-dot"></span></div>
+                                <div class="active-user"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&q=80" alt=""><span class="status-dot"></span></div>
+                                <div class="active-user"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=50&q=80" alt=""><span class="status-dot"></span></div>
+                            </div>
+                        </div>
+
+                        <div class="chat-conversations">
+                            <h4 class="chat-conv-title">Pinned Message <i class="far fa-star"></i></h4>
+                            
+                            <div class="chat-conv-item">
+                                <div class="conv-avatar">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&q=80" alt="Shanti">
+                                </div>
+                                <div class="conv-info">
+                                    <div class="conv-header">
+                                        <h5>Shanti Thapa</h5>
+                                        <span>2 Mins ago</span>
+                                    </div>
+                                    <div class="conv-preview">
+                                        <p>Thanks.</p>
+                                        <span class="unread-badge">1</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chat-conv-item active">
+                                <div class="conv-avatar">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&q=80" alt="Santosh">
+                                    <span class="status-dot"></span>
+                                </div>
+                                <div class="conv-info">
+                                    <div class="conv-header">
+                                        <h5>Santosh Limbu</h5>
+                                        <span>12 Mins ago</span>
+                                    </div>
+                                    <div class="conv-preview">
+                                        <p>C'est noté. Je t'envoie un mess...</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h4 class="chat-conv-title mt-3">All Messages</h4>
+                            
+                            <div class="chat-conv-item">
+                                <div class="conv-avatar">
+                                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&q=80" alt="Riya">
+                                </div>
+                                <div class="conv-info">
+                                    <div class="conv-header">
+                                        <h5>Riya Shrestha</h5>
+                                        <span>2 Mins ago</span>
+                                    </div>
+                                    <div class="conv-preview">
+                                        <p>Please do not forget to brings the herbs...</p>
+                                        <span class="unread-badge">3</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Window -->
+                    <div class="chat-window">
+                        <div class="chat-header">
+                            <div class="chat-header-info">
+                                <div class="header-avatar">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&q=80" alt="Santosh">
+                                    <span class="status-dot"></span>
+                                </div>
+                                <div>
+                                    <h3>Santosh Limbu</h3>
+                                    <span>Active Now</span>
+                                </div>
+                            </div>
+                            <div class="chat-header-actions">
+                                <button><i class="fas fa-phone-alt"></i></button>
+                                <button><i class="fas fa-video"></i></button>
+                                <button><i class="fas fa-ellipsis-h"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="chat-history" id="chatHistory">
+                            <div class="chat-msg right">
+                                <div class="chat-bubble">Salut Santosh. Tu vas à la buvette cet après-midi ?</div>
+                                <div class="chat-time">2:23 PM</div>
+                            </div>
+                            
+                            <div class="chat-msg left">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&q=80" alt="Santosh" class="chat-msg-avatar">
+                                <div class="chat-msg-content">
+                                    <div class="chat-bubble">Salut, oui j'y vais vers 14h. J'ai grave faim !</div>
+                                    <div class="chat-time">2:25 PM</div>
+                                </div>
+                            </div>
+
+                            <div class="chat-msg right">
+                                <div class="chat-bubble">Est-ce que tu peux me prendre un Tacos poulet et un Ice Tea s'il te plaît ? Je suis bloqué en TP.</div>
+                                <div class="chat-time">2:25 PM</div>
+                            </div>
+
+                            <div class="chat-msg left">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&q=80" alt="Santosh" class="chat-msg-avatar">
+                                <div class="chat-msg-content">
+                                    <div class="chat-bubble">Pas de souci, je te prends ça.</div>
+                                    <div class="chat-bubble mt-1">Tacos poulet classique ou gratiné ?</div>
+                                    <div class="chat-time">2:27 PM</div>
+                                </div>
+                            </div>
+
+                            <div class="chat-msg right">
+                                <div class="chat-bubble">Classique avec sauce algérienne. Merci beaucoup frérot !</div>
+                                <div class="chat-time">2:30 PM</div>
+                            </div>
+
+                            <div class="chat-msg left">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&q=80" alt="Santosh" class="chat-msg-avatar">
+                                <div class="chat-msg-content">
+                                    <div class="chat-bubble">C'est noté. Je t'envoie un message quand je sors de la buvette.</div>
+                                    <div class="chat-time">Just Now</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chat-input-area">
+                            <div class="chat-input-actions">
+                                <button><i class="far fa-smile"></i></button>
+                                <button><i class="fas fa-paperclip"></i></button>
+                                <button><i class="far fa-images"></i></button>
+                                <button><i class="fas fa-ellipsis-h"></i></button>
+                            </div>
+                            <div class="chat-input-wrapper">
+                                <input type="text" id="chatInput" placeholder="Your message here" onkeypress="handleChatKeyPress(event)">
+                                <button class="btn-send" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-history" class="app-view hidden-view">
+                    <div class="placeholder-content">
+                        <i class="fas fa-history"></i>
+                        <h3>Order History</h3>
+                        <p>View details of all your past orders.</p>
+                    </div>
+                </div>
+
+                <div id="view-payment" class="app-view hidden-view">
+                    <div class="placeholder-content">
+                        <i class="fas fa-credit-card"></i>
+                        <h3>Payment Details</h3>
+                        <p>Manage your saved cards and payment methods.</p>
+                    </div>
+                </div>
+
+                <div id="view-custom" class="app-view hidden-view">
+                    <div class="placeholder-content">
+                        <i class="fas fa-sliders-h"></i>
+                        <h3>Customization</h3>
+                        <p>Adjust your account settings and preferences.</p>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right – Current Order Panel -->
+            <aside class="invoice-panel">
+                <div class="invoice-panel-header">
+                    <h3>Current Order</h3>
+                    <button class="gear-btn" title="Settings"><i class="fas fa-cog"></i></button>
+                </div>
+                <div id="invoiceItems" class="invoice-items">
+                    <p class="empty-invoice">No items yet</p>
+                </div>
+                <div class="invoice-promo">
+                    <input type="text" id="promoCodeInput" placeholder="Promo code...">
+                    <button onclick="applyPromo()">OK</button>
+                </div>
+                <div class="pay-summary">
+                    <div class="inv-row"><span>Subtotal</span><span id="invSub">0.00 MAD</span></div>
+                    <div class="inv-row discount"><span>Discount sales</span><span id="invDisc">-0.00 MAD</span></div>
+                    <div class="inv-row"><span>Total sales tax</span><span id="invTax">0.00 MAD</span></div>
+                </div>
+                <div class="pay-total-row">
+                    <span>Total</span>
+                    <span id="invTotal">0.00 MAD</span>
+                </div>
+                <div class="pay-method">
+                    <h4>Payment Method</h4>
+                    <div class="pm-cards">
+                        <button class="pm-card">
+                            <svg height="20" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M30 5C16.2 5 5 16.2 5 30s11.2 25 25 25 25-11.2 25-25S43.8 5 30 5zm8.5 16.5c-1.5-2-4-3-6.5-2.5-3.8.7-6.3 4.3-5.6 8.2.4 2.2 1.7 4 3.6 5.1l-1.2 2.2c-2.7-1.5-4.6-4-5.2-7-1-5.5 2.7-10.7 8.2-11.7 3.5-.6 7 .7 9.2 3.3l-2.5 2.4z" fill="#635BFF"/></svg>
+                        </button>
+                        <button class="pm-card">
+                            <svg height="18" viewBox="0 0 101 120" xmlns="http://www.w3.org/2000/svg"><path d="M83.5 14.6C79.2 9.7 71.3 7.5 61 7.5H29.3c-2.2 0-4.1 1.6-4.4 3.8L11.5 97.6c-.3 1.6.9 3.1 2.5 3.1h18.4l4.6-29.2-.1.9c.3-2.2 2.2-3.8 4.4-3.8h9.1c17.9 0 31.9-7.3 36-28.4.1-.6.2-1.2.3-1.8 1.2-7.8-.1-13.1-3.2-17.8z" fill="#003087"/><path d="M40.5 33.2c.5-3.2 2.5-5.8 5.3-7.1 1.3-.6 2.6-.9 4.1-.9h26.9c3.2 0 6.2.2 8.8.7.8.1 1.5.3 2.2.5.7.2 1.4.4 2 .7.3.1.6.2.9.3 1.2.5 2.4 1.1 3.4 1.8 1.2-7.8-.1-13.1-3.2-17.8C87.5 9.7 79.5 7.5 69.2 7.5H37.5c-2.2 0-4.1 1.6-4.4 3.8L19.7 97.6c-.3 1.6.9 3.1 2.5 3.1h18.4l4.6-29.2 5-38.3 49.6 0 0 0-9.3 0z" fill="#009cde"/></svg>
+                        </button>
+                        <button class="pm-card active">
+                            <svg height="18" viewBox="0 0 152.4 108" xmlns="http://www.w3.org/2000/svg"><circle cx="59.4" cy="54" r="54" fill="#EB001B"/><circle cx="93" cy="54" r="54" fill="#F79E1B"/><path d="M76.2 11.4A53.8 53.8 0 0 1 96.6 54 53.8 53.8 0 0 1 76.2 96.6 53.8 53.8 0 0 1 55.8 54 53.8 53.8 0 0 1 76.2 11.4z" fill="#FF5F00"/></svg>
+                        </button>
+                        <button class="pm-card">
+                            <svg height="13" viewBox="0 0 1000 324" xmlns="http://www.w3.org/2000/svg"><path d="M433 0L285 324h-97L114 65c-5-20-9-27-24-35C68 14 23 3 0 0l2-10h155c20 0 38 13 42 36l39 205L433 0zm162 0L503 324h-92L503 0h92zm226 218c0-79-110-83-109-118 0-11 10-22 33-25 11-1 42-2 77 14l14-64c-19-7-43-13-73-13-78 0-132 41-133 100-1 43 39 68 68 82 31 15 41 24 41 37 0 20-25 29-47 29-40 1-63-11-82-19l-14 66c19 8 53 16 89 16 83 0 137-41 137-105zm204 106h-81l-14-67h-104l-17 67h-92L879 10c-9-21-23-32-42-32h-74L900 324h125z" fill="#1A1F71"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <button class="btn-place-order" onclick="openPaymentModal()">
+                    Continue to Payment <i class="fas fa-arrow-right"></i>
+                </button>
+            </aside>
+        </div>
     </div>
 
-    <!-- Cart Panel -->
-    <div class="cart-panel" id="cartPanel">
-        <div class="cart-header">
-            <div class="cart-title"><i class="fas fa-shopping-cart"></i> Panier</div>
-            <button class="close-btn" onclick="closeCart()"><i class="fas fa-times"></i></button>
-        </div>
-        <div class="cart-items" id="cartItems"></div>
-        <div class="cart-promo">
-            <input type="text" id="promoCodeInput" placeholder="Code Promo">
-            <button onclick="applyPromo()">Appliquer</button>
-        </div>
-        <div class="cart-summary" id="cartSummary"></div>
-    </div>
-
-    <!-- Payment Modal -->
+    <!-- ========== PAYMENT MODAL ========== -->
     <div class="modal-overlay" id="paymentModal">
         <div class="payment-container">
             <div class="payment-header">
@@ -209,7 +443,7 @@
                 <button class="close-modal-btn" onclick="closePaymentModal()"><i class="fas fa-times"></i></button>
             </div>
             <div class="payment-body">
-                <!-- Left: Card Visualizer -->
+                <!-- Card Visualizer -->
                 <div class="card-visualizer">
                     <div class="credit-card">
                         <div class="card-chip"></div>
@@ -227,30 +461,32 @@
                         </div>
                     </div>
                 </div>
-                
-                <!-- Right: Payment Form -->
+
+                <!-- Payment Form -->
                 <div class="payment-form">
                     <div class="form-section">
                         <h3>Mode de paiement</h3>
                         <label>Numéro de carte</label>
                         <div class="input-with-icon">
                             <input type="text" id="ccNum" value="1111 1111 1111 1111" maxlength="19" oninput="updateVisualizer()">
-                            <div class="card-brands">
-                                <span>MC</span><span>VISA</span><span>DISC</span>
-                            </div>
+                            <div class="card-brands"><span>MC</span><span>VISA</span></div>
                         </div>
-                        
                         <div class="form-row">
                             <div class="form-col">
                                 <label>Date d'expiration</label>
                                 <div class="exp-inputs">
                                     <select id="ccMonth" onchange="updateVisualizer()">
-                                        <option value="04">04</option>
-                                        <option value="05">05</option>
+                                        <option value="01">01</option><option value="02">02</option>
+                                        <option value="03">03</option><option value="04" selected>04</option>
+                                        <option value="05">05</option><option value="06">06</option>
+                                        <option value="07">07</option><option value="08">08</option>
+                                        <option value="09">09</option><option value="10">10</option>
+                                        <option value="11">11</option><option value="12">12</option>
                                     </select>
                                     <select id="ccYear" onchange="updateVisualizer()">
-                                        <option value="30">2030</option>
-                                        <option value="31">2031</option>
+                                        <option value="26">2026</option><option value="27">2027</option>
+                                        <option value="28">2028</option><option value="29">2029</option>
+                                        <option value="30" selected>2030</option><option value="31">2031</option>
                                     </select>
                                 </div>
                             </div>
@@ -263,29 +499,21 @@
                             </div>
                         </div>
                     </div>
-                    
                     <div class="form-section">
-                        <h3>Adresse de facturation</h3>
+                        <h3>Titulaire</h3>
                         <label>Nom complet</label>
                         <input type="text" id="ccName" value="IMANE" oninput="updateVisualizer()">
-                        
                         <div class="form-row">
                             <div class="form-col">
-                                <label>Pays ou région</label>
-                                <select>
-                                    <option>Maroc</option>
-                                </select>
+                                <label>Pays</label>
+                                <select><option>Maroc</option></select>
                             </div>
                             <div class="form-col">
                                 <label>Ville</label>
-                                <input type="text" value="El jadida">
+                                <input type="text" value="Sidi Bennour">
                             </div>
                         </div>
-                        
-                        <label>Adresse - Ligne 1</label>
-                        <input type="text" value="EL JADIDA">
                     </div>
-                    
                     <button class="btn-pay" onclick="processPayment()">
                         <i class="fas fa-lock"></i> Payer et Générer Ticket
                     </button>
@@ -294,11 +522,11 @@
         </div>
     </div>
 
-    <!-- Receipt / Ticket Modal -->
+    <!-- ========== RECEIPT / TICKET MODAL ========== -->
     <div class="modal-overlay" id="receiptModal">
         <div class="receipt-container">
             <h2 class="receipt-header-title">Dernier Ticket</h2>
-            
+
             <div class="ticket-body" id="ticketContent">
                 <div class="ticket-header">
                     <h3>MA CARTE DE FIDELITE</h3>
@@ -306,81 +534,79 @@
                     <p>CASABLANCA - MAROC</p>
                     <p>TEL: 06 00 00 00 00</p>
                 </div>
-                
+
                 <div class="ticket-meta">
                     <p><strong>TICKET:</strong> <span id="rTicketNum">V-20260311-2763</span></p>
                     <p><strong>DATE:</strong> <span id="rDate">11/03/2026 12:55:38</span></p>
                     <p><strong>CLIENT:</strong> <span id="rClient">IMANE</span></p>
                     <p><strong>PAIEMENT:</strong> Card</p>
                 </div>
-                
+
                 <table class="ticket-items" id="rItemsTable">
                     <thead>
                         <tr>
                             <th>QTE</th>
                             <th>ARTICLE</th>
-                            <th style="text-align: right">PRIX</th>
-                            <th style="text-align: right">TOTAL</th>
+                            <th style="text-align:right">PRIX</th>
+                            <th style="text-align:right">TOTAL</th>
                         </tr>
                     </thead>
-                    <tbody id="rItemsBody">
-                        <!-- Items injected here -->
-                    </tbody>
+                    <tbody id="rItemsBody"></tbody>
                 </table>
-                
+
                 <div class="ticket-totals">
-                    <div class="tot-row"><span>SOUS-TOTAL:</span><span id="rSub">2398.00 MAD</span></div>
+                    <div class="tot-row"><span>SOUS-TOTAL:</span><span id="rSub">0.00 MAD</span></div>
                     <div class="tot-row"><span>REMISE:</span><span id="rDisc">0.00 MAD</span></div>
-                    <div class="tot-row bold-row"><span>TOTAL:</span><span id="rTotal">2398.00 MAD</span></div>
-                    <div class="tot-row"><span>REÇU:</span><span id="rRecu">2398.00 MAD</span></div>
+                    <div class="tot-row bold-row"><span>TOTAL:</span><span id="rTotal">0.00 MAD</span></div>
+                    <div class="tot-row"><span>REÇU:</span><span id="rRecu">0.00 MAD</span></div>
                     <div class="tot-row"><span>RENDU:</span><span>0.00 MAD</span></div>
                 </div>
-                
+
                 <div class="ticket-tva">
                     <h4>RECAPITULATIF TVA</h4>
                     <table>
                         <thead>
                             <tr>
-                                <th>CODE</th>
-                                <th>TAUX</th>
-                                <th style="text-align: right">MT.HT</th>
-                                <th style="text-align: right">MT.TVA</th>
+                                <th>CODE TVA</th><th>TAUX</th>
+                                <th style="text-align:right">MT.HT</th>
+                                <th style="text-align:right">MT.TVA</th>
+                                <th style="text-align:right">MT.TTC</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>B</td>
-                                <td>20.00%</td>
-                                <td style="text-align: right" id="rHt">1998.33</td>
-                                <td style="text-align: right" id="rTva">399.67</td>
+                                <td>B</td><td>20.00%</td>
+                                <td style="text-align:right" id="rHt">0.00</td>
+                                <td style="text-align:right" id="rTva">0.00</td>
+                                <td style="text-align:right" id="rTtc">0.00</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-                
+
                 <div class="ticket-loyalty">
                     <div class="tot-row bold-row"><span>CARTE DE FIDELITE</span><span>6777760825824867</span></div>
                     <div class="tot-row"><span>ANCIEN SOLDE</span><span>28.13</span></div>
                     <div class="tot-row"><span>NOUVEAU SOLDE</span><span id="rNewSolde">28.13</span></div>
                 </div>
-                
+
                 <div class="ticket-footer">
                     <p>Ce ticket vaut bon de garantie.</p>
                     <p>MERCI DE VOTRE FIDELITE. A BIENTOT</p>
                     <div class="barcode">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/UPC-A-036000291452.svg" alt="Barcode" style="height: 60px; width: 100%; object-fit: cover; filter: grayscale(1) contrast(2);">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/UPC-A-036000291452.svg" alt="Barcode" style="height:60px;width:100%;object-fit:cover;filter:grayscale(1) contrast(2);">
                     </div>
                     <p class="barcode-num" id="rBarcodeNum">202603112897555517155833</p>
                 </div>
             </div>
-            
+
             <button class="btn-download" onclick="downloadPDF()">
                 <i class="fas fa-file-pdf"></i> Télécharger PDF
             </button>
         </div>
     </div>
 
-    <!-- Toast Notification -->
+    <!-- Toast -->
     <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
 
     <script src="script.js"></script>
