@@ -8,6 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <script src="i18n.js" defer></script>
 </head>
 
 <body>
@@ -134,14 +135,19 @@
                 <!-- Welcome Header -->
                 <div class="welcome-header">
                     <div class="welcome-title">
-                        <h2>Welcome, <span id="sidebarUser">Guest</span></h2>
-                        <p>Discover whatever you need easily</p>
+                        <h2><span data-i18n="welcome_title">Bienvenue,</span> <span id="sidebarUser">Invité</span></h2>
+                        <p data-i18n="welcome_sub">Découvrez facilement ce dont vous avez besoin</p>
                     </div>
                     <div class="topbar-search">
                         <i class="fas fa-search"></i>
-                        <input type="text" placeholder="Search product..." id="searchInput" oninput="filterProducts()">
+                        <input type="text" data-i18n="search_placeholder" placeholder="Chercher un produit..." id="searchInput" oninput="filterProducts()">
                     </div>
                     <button class="filter-btn" title="Filter"><i class="fas fa-sliders-h"></i></button>
+                    <div class="lang-switcher">
+                        <button class="lang-btn active" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+                        <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+                        <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">AR</button>
+                    </div>
                 </div>
 
                 <!-- DASHBOARD VIEW -->
