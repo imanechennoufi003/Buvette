@@ -155,29 +155,29 @@
             <!-- DASHBOARD SECTION -->
             <div id="sec-dashboard" class="section active">
                 <div class="stats-grid">
-                    <div class="stat-card">
+                    <div class="stat-card revenue">
                         <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
-                        <div class="stat-value">142 500</div>
-                        <div class="stat-label">Recettes du jour (DH)</div>
-                        <div class="stat-change up"><i class="fas fa-arrow-up"></i> +12% depuis hier</div>
+                        <div class="stat-value" id="statRevenue">0 DH</div>
+                        <div class="stat-label">Recettes du jour</div>
+                        <div class="stat-change up"><i class="fas fa-arrow-trend-up"></i> Ventes confirmées en temps réel</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-receipt"></i></div>
-                        <div class="stat-value">87</div>
-                        <div class="stat-label">Commandes aujourd'hui</div>
-                        <div class="stat-change up"><i class="fas fa-arrow-up"></i> +8% depuis hier</div>
+                        <div class="stat-value" id="statOrders">0</div>
+                        <div class="stat-label">Tickets générés</div>
+                        <div class="stat-change up"><i class="fas fa-clock"></i> Mise à jour après chaque vente</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-users"></i></div>
-                        <div class="stat-value">234</div>
+                        <div class="stat-value" id="statClients">0</div>
                         <div class="stat-label">Clients servis</div>
-                        <div class="stat-change up"><i class="fas fa-arrow-up"></i> +5% ce mois</div>
+                        <div class="stat-change up"><i class="fas fa-user-check"></i> Basé sur les ventes du jour</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-icon"><i class="fas fa-utensils"></i></div>
-                        <div class="stat-value">32</div>
-                        <div class="stat-label">Articles au menu</div>
-                        <div class="stat-change down"><i class="fas fa-arrow-down"></i> -2 ruptures</div>
+                        <div class="stat-value" id="statItems">0</div>
+                        <div class="stat-label">Articles vendus</div>
+                        <div class="stat-change down"><i class="fas fa-chart-line"></i> Total des quantités commandées</div>
                     </div>
                 </div>
                 <div class="dashboard-grid">
@@ -227,10 +227,51 @@
 
             <!-- STATS SECTION -->
             <div id="sec-stats" class="section">
-                <div class="card">
-                    <div class="card-title">Statistiques</div>
-                    <div class="card-sub">Section en cours de construction</div>
-                    <p style="color:var(--sub)">Diagrammes et données viendront ici...</p>
+                <div class="stats-hero">
+                    <div class="stats-hero-content">
+                        <span class="hero-chip"><i class="fas fa-chart-line"></i> Analyse des ventes</span>
+                        <h2>Diagrammes dynamiques après chaque vente</h2>
+                        <p>Les indicateurs, les catégories les plus vendues et l’activité récente sont synchronisés automatiquement dès qu’un ticket est validé.</p>
+                    </div>
+                    <div class="hero-total-card">
+                        <span>Chiffre du jour</span>
+                        <strong id="heroRevenue">0 DH</strong>
+                        <small id="heroOrders">0 ticket validé</small>
+                    </div>
+                </div>
+                <div class="stats-layout">
+                    <div class="card chart-card">
+                        <div class="card-title">Ventes par catégorie</div>
+                        <div class="card-sub">Répartition mise à jour automatiquement</div>
+                        <div id="statsBars" class="stats-bars"></div>
+                    </div>
+                    <div class="card chart-card">
+                        <div class="card-title">Performance rapide</div>
+                        <div class="card-sub">Vue d’ensemble des indicateurs clés</div>
+                        <div class="mini-stats-grid">
+                            <div class="mini-stat">
+                                <span>Boissons</span>
+                                <strong id="miniDrinks">0 DH</strong>
+                            </div>
+                            <div class="mini-stat">
+                                <span>Sandwichs</span>
+                                <strong id="miniSandwich">0 DH</strong>
+                            </div>
+                            <div class="mini-stat">
+                                <span>Accompagnements</span>
+                                <strong id="miniSides">0 DH</strong>
+                            </div>
+                            <div class="mini-stat">
+                                <span>Panier moyen</span>
+                                <strong id="miniAverage">0 DH</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card tickets-card">
+                    <div class="card-title">Derniers tickets de vente</div>
+                    <div class="card-sub">Chaque ticket apparaît juste après confirmation d’une commande</div>
+                    <div id="ticketsList" class="tickets-list"></div>
                 </div>
             </div>
 
@@ -273,11 +314,11 @@
     <!-- Order Success Modal -->
     <div class="modal-overlay" id="orderModal">
         <div class="modal">
-            <div class="modal-icon">out</div>
-            <h3>Commande confirmée!</h3>
-            <p>Votre commande a été enregistrée avec succès. Numéro: <strong id="orderNum">#1099</strong></p>
+            <div class="modal-icon"><i class="fas fa-receipt"></i></div>
+            <h3>Vente confirmée</h3>
+            <p>Le ticket <strong id="orderNum">#1099</strong> a été enregistré. Les diagrammes et l’historique des tickets viennent d’être mis à jour.</p>
             <div class="modal-btns">
-                <button class="btn-main" style="flex:1" onclick="closeOrderModal()">OK, continuons!</button>
+                <button class="btn-main" style="flex:1" onclick="closeOrderModal()">Voir les tickets</button>
             </div>
         </div>
     </div>

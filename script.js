@@ -29,6 +29,71 @@ let cart = [];
 let currentUser = "Admin";
 let orderCount = 1099;
 let allOrders = [...ORDERS_DATA];
+let currentOrderFilter = "all";
+let salesTickets = [];
+
+// ============ HELPERS ============
+function formatDH(value) {
+    return `${Number(value || 0).toLocaleString('fr-FR')} DH`;
+}
+
+function parseOrderTotal(total) {
+    if (typeof total === "number") return total;
+    return Number(String(total).replace(/\s/g, "").replace(",", ".")) || 0;
+}
+
+function getItemsCountFromText(itemsText) {
+    if (!itemsText) return 0;
+    return itemsText.split(",").length;
+}
+
+function computeDashboardMetrics() {
+    const completedOrders = allOrders.filter(o => o.status === "completed");
+    const revenue = completedOrders.reduce((sum, order) => sum + parseOrderTotal(order.total), 0);
+    const clients = completedOrders.length;
+    const soldItems = completedOrders.reduce((sum, order) => sum + getItemsCountFromText(order.items), 0);
+
+    return {
+        revenue,
+        tickets: salesTickets.length,
+        clients,
+        soldItems
+    };
+}
+
+function computeCategorySales() {
+    const categories = {};
+
+    salesTickets.forEach(ticket => {
+        ticket.lines.forEach(line => {
+            if (!categories[line.cat]) {
+                categories[line.cat] = { qty: 0, revenue: 0 };
+            }
+            categories[line.cat].qty += line.qty;
+            categories[line.cat].revenue += line.price * line.qty;
+        });
+    });
+
+    return categories;
+}
+
+function initializeTicketsFromOrders() {
+    const baseTime = "08:00";
+    salesTickets = allOrders
+        .filter(order => order.status === "completed")
+        .map(order => ({
+            id: order.id,
+            customer: order.name,
+            time: order.time || baseTime,
+            total: parseOrderTotal(order.total),
+            lines: (order.items || "").split(/,\s*|\s+\+\s+/).filter(Boolean).map(label => ({
+                name: label.trim(),
+                qty: 1,
+                cat: "Autres",
+                price: 0
+            }))
+        }));
+}
 
 // ============ LOGIN ============
 function switchTab(tab) {
@@ -41,7 +106,11 @@ function doLogin() {
     const u = document.getElementById('loginUser').value.trim();
     const p = document.getElementById('loginPass').value.trim();
     const err = document.getElementById('loginError');
-    if (!u || !p) { err.style.display = 'block'; err.innerHTML = '<i class="fas fa-exclamation-circle"></i> Veuillez remplir tous les champs'; return; }
+    if (!u || !p) {
+        err.style.display = 'block';
+        err.innerHTML = '<i class="fas fa-exclamation-circle"></i> Veuillez remplir tous les champs';
+        return;
+    }
 
     fetch('login.php', {
         method: 'POST',
@@ -61,7 +130,7 @@ function doLogin() {
                 err.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + data.message;
             }
         })
-        .catch(error => {
+        .catch(() => {
             err.style.display = 'block';
             err.innerHTML = '<i class="fas fa-exclamation-circle"></i> Erreur de connexion';
         });
@@ -71,7 +140,10 @@ function doRegister() {
     const u = document.getElementById('regUser').value.trim();
     const e = document.getElementById('regEmail').value.trim();
     const p = document.getElementById('regPass').value.trim();
-    if (!u || !e || !p) { showToast('Remplissez tous les champs!'); return; }
+    if (!u || !e || !p) {
+        showToast('Remplissez tous les champs!');
+        return;
+    }
 
     fetch('register.php', {
         method: 'POST',
@@ -89,7 +161,7 @@ function doRegister() {
                 showToast(data.message);
             }
         })
-        .catch(error => {
+        .catch(() => {
             showToast('Erreur lors de la création du compte');
         });
 }
@@ -100,7 +172,7 @@ function showApp() {
     const now = new Date();
     document.getElementById('sectionDate').textContent = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     renderAll();
-    setTimeout(() => showToast('Bienvenue, ' + currentUser + ''), 600);
+    setTimeout(() => showToast('Bienvenue, ' + currentUser), 600);
 }
 
 // ============ NAVIGATION ============
@@ -115,9 +187,8 @@ function showSection(name, el) {
 
 // ============ RENDER DASHBOARD ============
 function renderDashboard() {
-    // Orders
     const ol = document.getElementById('orderList');
-    ol.innerHTML = ORDERS_DATA.slice(0, 5).map(o => `
+    ol.innerHTML = allOrders.slice(0, 5).map(o => `
     <div class="order-row">
       <div class="order-num">${o.id}</div>
       <div class="order-info">
@@ -125,9 +196,9 @@ function renderDashboard() {
         <div class="order-items">${o.items}</div>
       </div>
       <div class="order-price">${o.total} DH</div>
-      <span class="status ${o.status}">${o.status === 'completed' ? 'Completed' : o.status === 'pending' ? 'En attente' : 'Annulée'}</span>
+      <span class="status ${o.status}">${o.status === 'completed' ? 'Complétée' : o.status === 'pending' ? 'En attente' : 'Annulée'}</span>
     </div>`).join('');
-    // Popular
+
     const pl = document.getElementById('popularList');
     pl.innerHTML = POPULAR.map(p => `
     <div class="pop-item">
@@ -139,6 +210,18 @@ function renderDashboard() {
       </div>
       <div class="pop-price">${p.price}</div>
     </div>`).join('');
+
+    renderSummaryStats();
+}
+
+function renderSummaryStats() {
+    const metrics = computeDashboardMetrics();
+    document.getElementById('statRevenue').textContent = formatDH(metrics.revenue);
+    document.getElementById('statOrders').textContent = metrics.tickets;
+    document.getElementById('statClients').textContent = metrics.clients;
+    document.getElementById('statItems').textContent = metrics.soldItems;
+    document.getElementById('heroRevenue').textContent = formatDH(metrics.revenue);
+    document.getElementById('heroOrders').textContent = `${metrics.tickets} ticket${metrics.tickets > 1 ? 's' : ''} validé${metrics.tickets > 1 ? 's' : ''}`;
 }
 
 // ============ RENDER MENU ============
@@ -151,7 +234,7 @@ function renderMenu(cat = 'Tous') {
     <div class="menu-card" onclick="addToCart(${m.id})">
       <div class="menu-img">
         <img src="${m.img}" alt="${m.name}" loading="lazy">
-        ${m.badge ? `<span class="menu-badge badge-${m.badge}">${m.badge === 'hot' ? ' Hot' : 'Nouveau'}</span>` : ''}
+        ${m.badge ? `<span class="menu-badge badge-${m.badge}">${m.badge === 'hot' ? 'Hot' : 'Nouveau'}</span>` : ''}
       </div>
       <div class="menu-body">
         <div class="menu-name">${m.name}</div>
@@ -165,7 +248,8 @@ function renderMenu(cat = 'Tous') {
 }
 
 // ============ RENDER ORDERS ============
-function renderOrders(filter = 'all') {
+function renderOrders(filter = currentOrderFilter) {
+    currentOrderFilter = filter;
     const rows = filter === 'all' ? allOrders : allOrders.filter(o => o.status === filter);
     document.getElementById('ordersTable').innerHTML = rows.map(o => `
     <div class="table-row">
@@ -187,6 +271,73 @@ function filterOrders(f, el) {
     renderOrders(f);
 }
 
+// ============ STATS & TICKETS ============
+function renderStats() {
+    const categorySales = computeCategorySales();
+    const bars = document.getElementById('statsBars');
+    const entries = Object.entries(categorySales).sort((a, b) => b[1].revenue - a[1].revenue);
+
+    if (!entries.length) {
+        bars.innerHTML = `
+        <div class="empty-state-card">
+            <i class="fas fa-chart-pie"></i>
+            <p>Aucune vente confirmée pour l’instant.</p>
+        </div>`;
+    } else {
+        const maxRevenue = entries[0][1].revenue || 1;
+        bars.innerHTML = entries.map(([cat, data]) => `
+        <div class="stats-bar-row">
+            <div class="stats-bar-head">
+                <span>${cat}</span>
+                <strong>${formatDH(data.revenue)}</strong>
+            </div>
+            <div class="stats-bar-track">
+                <div class="stats-bar-fill" style="width:${(data.revenue / maxRevenue) * 100}%"></div>
+            </div>
+            <small>${data.qty} article(s) vendu(s)</small>
+        </div>`).join('');
+    }
+
+    document.getElementById('miniDrinks').textContent = formatDH(categorySales["Boissons"]?.revenue || 0);
+    document.getElementById('miniSandwich').textContent = formatDH(categorySales["Sandwichs"]?.revenue || 0);
+    document.getElementById('miniSides').textContent = formatDH(categorySales["Accompagnements"]?.revenue || 0);
+
+    const metrics = computeDashboardMetrics();
+    const average = metrics.tickets ? metrics.revenue / metrics.tickets : 0;
+    document.getElementById('miniAverage').textContent = formatDH(Math.round(average));
+}
+
+function renderTickets() {
+    const container = document.getElementById('ticketsList');
+
+    if (!salesTickets.length) {
+        container.innerHTML = `
+        <div class="empty-state-card">
+            <i class="fas fa-receipt"></i>
+            <p>Aucun ticket disponible pour le moment.</p>
+        </div>`;
+        return;
+    }
+
+    container.innerHTML = salesTickets.slice(0, 8).map(ticket => `
+    <div class="ticket-card">
+        <div class="ticket-card-top">
+            <div>
+                <span class="ticket-id">${ticket.id}</span>
+                <h4>${ticket.customer}</h4>
+            </div>
+            <div class="ticket-amount">${formatDH(ticket.total)}</div>
+        </div>
+        <div class="ticket-meta">
+            <span><i class="fas fa-clock"></i> ${ticket.time}</span>
+            <span><i class="fas fa-bag-shopping"></i> ${ticket.lines.reduce((sum, line) => sum + line.qty, 0)} article(s)</span>
+        </div>
+        <div class="ticket-lines">
+            ${ticket.lines.map(line => `<span>${line.name} × ${line.qty}</span>`).join('')}
+        </div>
+    </div>`).join('');
+}
+
 // ============ CART ============
 function addToCart(id) {
     const item = MENU.find(m => m.id === id);
@@ -194,7 +345,7 @@ function addToCart(id) {
     if (ex) ex.qty++;
     else cart.push({ ...item, qty: 1 });
     updateCartBadge();
-    showToast('ajouté ' + item.name + ' ajouté au panier!');
+    showToast(item.name + ' ajouté au panier');
 }
 
 function updateCartBadge() {
@@ -217,14 +368,16 @@ function renderCart() {
     const cs = document.getElementById('cartSummary');
     if (!cart.length) {
         ci.innerHTML = '<div class="empty-cart"><i class="fas fa-shopping-cart"></i><br>Votre panier est vide<br><small>Parcourez le menu pour ajouter des articles</small></div>';
-        cs.innerHTML = ''; return;
+        cs.innerHTML = '';
+        return;
     }
+
     ci.innerHTML = cart.map(c => `
     <div class="cart-item">
       <div class="cart-item-img"><img src="${c.img}" alt="${c.name}"></div>
       <div class="cart-item-info">
         <div class="cart-item-name">${c.name}</div>
-        <div class="cart-item-price">${(c.price * c.qty).toLocaleString('fr-FR')} DH</div>
+        <div class="cart-item-price">${formatDH(c.price * c.qty)}</div>
       </div>
       <div class="qty-ctrl">
         <button class="qty-btn" onclick="changeQty(${c.id},-1)"><i class="fas fa-minus"></i></button>
@@ -232,13 +385,14 @@ function renderCart() {
         <button class="qty-btn" onclick="changeQty(${c.id},1)"><i class="fas fa-plus"></i></button>
       </div>
     </div>`).join('');
+
     const sub = cart.reduce((a, c) => a + c.price * c.qty, 0);
-    const delivery = 500;
+    const delivery = 0;
     const total = sub + delivery;
     cs.innerHTML = `
-    <div class="summary-row"><span>Sous-total</span><span>${sub.toLocaleString('fr-FR')} DH</span></div>
-    <div class="summary-row"><span>Frais de service</span><span>${delivery.toLocaleString('fr-FR')} DH</span></div>
-    <div class="summary-row total"><span>TOTAL</span><span>${total.toLocaleString('fr-FR')} DH</span></div>
+    <div class="summary-row"><span>Sous-total</span><span>${formatDH(sub)}</span></div>
+    <div class="summary-row"><span>Frais de service</span><span>${formatDH(delivery)}</span></div>
+    <div class="summary-row total"><span>TOTAL</span><span>${formatDH(total)}</span></div>
     <button class="btn-order" onclick="confirmOrder()"><i class="fas fa-check-circle"></i> Confirmer la commande</button>`;
 }
 
@@ -251,35 +405,68 @@ function changeQty(id, delta) {
 }
 
 function confirmOrder() {
+    if (!cart.length) {
+        showToast('Le panier est vide');
+        return;
+    }
+
     orderCount++;
     const now = new Date();
     const h = now.getHours().toString().padStart(2, '0');
     const m = now.getMinutes().toString().padStart(2, '0');
-    const items = cart.map(c => c.name).join(', ');
+    const items = cart.map(c => `${c.name} x${c.qty}`).join(', ');
     const total = cart.reduce((a, c) => a + c.price * c.qty, 0);
-    allOrders.unshift({
-        id: '#' + orderCount, name: currentUser, items,
-        total: total.toLocaleString('fr-FR'), status: 'pending', time: h + ':' + m
+    const newOrder = {
+        id: '#' + orderCount,
+        name: currentUser,
+        items,
+        total: total.toLocaleString('fr-FR'),
+        status: 'completed',
+        time: h + ':' + m
+    };
+
+    allOrders.unshift(newOrder);
+    salesTickets.unshift({
+        id: newOrder.id,
+        customer: currentUser,
+        time: newOrder.time,
+        total,
+        lines: cart.map(c => ({
+            name: c.name,
+            qty: c.qty,
+            cat: c.cat,
+            price: c.price
+        }))
     });
+
     cart = [];
     updateCartBadge();
     closeCart();
-    document.getElementById('orderNum').textContent = '#' + orderCount;
+    document.getElementById('orderNum').textContent = newOrder.id;
     document.getElementById('orderModal').classList.add('open');
-    renderOrders();
+    renderAll();
+    showSection('stats', document.querySelectorAll('.nav-item')[4]);
+    showToast('Vente enregistrée et ticket généré');
 }
 
 function closeOrderModal() {
     document.getElementById('orderModal').classList.remove('open');
-    showSection('orders', document.querySelectorAll('.nav-item')[2]);
+    showSection('stats', document.querySelectorAll('.nav-item')[4]);
 }
 
 // ============ LOGOUT ============
-function confirmLogout() { document.getElementById('logoutModal').classList.add('open') }
-function closeModal() { document.getElementById('logoutModal').classList.remove('open') }
+function confirmLogout() {
+    document.getElementById('logoutModal').classList.add('open');
+}
+
+function closeModal() {
+    document.getElementById('logoutModal').classList.remove('open');
+}
+
 function doLogout() {
     closeModal();
-    cart = []; updateCartBadge();
+    cart = [];
+    updateCartBadge();
     document.getElementById('appPage').classList.remove('active');
     document.getElementById('loginPage').classList.add('active');
     document.getElementById('loginUser').value = '';
@@ -301,13 +488,18 @@ function showToast(msg) {
 function renderAll() {
     renderDashboard();
     renderMenu();
-    renderOrders();
+    renderOrders(currentOrderFilter);
+    renderStats();
+    renderTickets();
 }
+
+initializeTicketsFromOrders();
 
 // Enter key on login
 document.addEventListener('keypress', e => {
     if (e.key === 'Enter' && document.getElementById('loginPage').classList.contains('active')) {
         const tab = document.getElementById('loginForm').style.display !== 'none';
-        if (tab) doLogin(); else doRegister();
+        if (tab) doLogin();
+        else doRegister();
     }
 });
