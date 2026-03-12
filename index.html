@@ -199,20 +199,40 @@
                 </div>
 
                 <!-- OTHER VIEWS (Placeholders) -->
+                <!-- FOOD ORDERS VIEW -->
                 <div id="view-orders" class="app-view hidden-view">
-                    <div class="placeholder-content">
-                        <i class="fas fa-receipt"></i>
-                        <h3>Food Orders</h3>
-                        <p>Track your ongoing food orders here.</p>
+                    <div class="view-header">
+                        <h2 data-i18n="orders_title">Commandes en cours</h2>
+                        <p data-i18n="orders_sub">Suivez vos commandes en préparation</p>
+                    </div>
+                    <div id="ordersGrid" class="orders-grid">
+                        <div class="orders-loading"><i class="fas fa-spinner fa-spin"></i></div>
                     </div>
                 </div>
 
+                <!-- FEEDBACK VIEW -->
                 <div id="view-feedback" class="app-view hidden-view">
-                    <div class="placeholder-content">
-                        <i class="fas fa-comment-dots"></i>
-                        <h3>Feedback</h3>
-                        <p>Read customer reviews and submit your own feedback.</p>
+                    <div class="view-header">
+                        <h2 data-i18n="feedback_title">Avis &amp; Retours</h2>
+                        <p data-i18n="feedback_sub">Partagez votre expérience</p>
                     </div>
+                    <!-- Submit form -->
+                    <div class="feedback-form">
+                        <div class="star-rating" id="starRating">
+                            <i class="far fa-star" data-val="1" onclick="setStarRating(1)"></i>
+                            <i class="far fa-star" data-val="2" onclick="setStarRating(2)"></i>
+                            <i class="far fa-star" data-val="3" onclick="setStarRating(3)"></i>
+                            <i class="far fa-star" data-val="4" onclick="setStarRating(4)"></i>
+                            <i class="far fa-star" data-val="5" onclick="setStarRating(5)"></i>
+                        </div>
+                        <textarea id="feedbackComment" data-i18n="feedback_placeholder" placeholder="Laissez un commentaire..."></textarea>
+                        <button class="lp-btn-primary feedback-submit-btn" onclick="submitFeedback()">
+                            <i class="fas fa-paper-plane"></i>
+                            <span data-i18n="send_feedback">Envoyer l'avis</span>
+                        </button>
+                    </div>
+                    <!-- Reviews list -->
+                    <div id="feedbackList" class="feedback-list"></div>
                 </div>
 
                 <div id="view-messages" class="app-view hidden-view">
@@ -357,40 +377,99 @@
 
                         <div class="chat-input-area">
                             <div class="chat-input-actions">
-                                <button><i class="far fa-smile"></i></button>
-                                <button><i class="fas fa-paperclip"></i></button>
-                                <button><i class="far fa-images"></i></button>
-                                <button><i class="fas fa-ellipsis-h"></i></button>
+                                <button title="Emoji"><i class="far fa-smile"></i></button>
+                                <button title="Joindre un fichier"><i class="fas fa-paperclip"></i></button>
+                                <button title="Image"><i class="far fa-images"></i></button>
+                                <button id="btnRecord" title="Message audio" onclick="toggleRecording()">
+                                    <i class="fas fa-microphone" id="micIcon"></i>
+                                </button>
                             </div>
+                            <audio id="voicePreview" style="display:none" controls></audio>
                             <div class="chat-input-wrapper">
-                                <input type="text" id="chatInput" placeholder="Your message here" onkeypress="handleChatKeyPress(event)">
+                                <input type="text" id="chatInput" data-i18n="type_message" placeholder="Votre message..." onkeypress="handleChatKeyPress(event)">
                                 <button class="btn-send" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
                             </div>
                         </div>
                     </div>
                 </div>
 
+                <!-- HISTORY VIEW -->
                 <div id="view-history" class="app-view hidden-view">
-                    <div class="placeholder-content">
-                        <i class="fas fa-history"></i>
-                        <h3>Order History</h3>
-                        <p>View details of all your past orders.</p>
+                    <div class="view-header">
+                        <h2 data-i18n="history_title">Historique</h2>
+                        <p data-i18n="history_sub">Toutes vos commandes passées</p>
+                    </div>
+                    <div id="historyGrid" class="orders-grid">
+                        <div class="orders-loading"><i class="fas fa-spinner fa-spin"></i></div>
                     </div>
                 </div>
 
+                <!-- PAYMENT VIEW -->
                 <div id="view-payment" class="app-view hidden-view">
-                    <div class="placeholder-content">
-                        <i class="fas fa-credit-card"></i>
-                        <h3>Payment Details</h3>
-                        <p>Manage your saved cards and payment methods.</p>
+                    <div class="view-header">
+                        <h2 data-i18n="payment_title">Paiement</h2>
+                        <p data-i18n="payment_sub">Gérez vos méthodes de paiement</p>
+                    </div>
+                    <div class="payment-cards">
+                        <div class="pay-card-display orange-card">
+                            <div class="card-chip"><i class="fas fa-microchip"></i></div>
+                            <div class="card-num">**** **** **** <span id="payCardLastFour">0000</span></div>
+                            <div class="card-holder-name" id="payCardHolder">ETUDIANT ESTSB</div>
+                            <div class="card-brand"><i class="fab fa-cc-visa"></i></div>
+                        </div>
+                        <div class="pay-methods-grid">
+                            <div class="pm-card active">
+                                <i class="fab fa-cc-visa"></i><span>Visa</span>
+                            </div>
+                            <div class="pm-card">
+                                <i class="fab fa-cc-mastercard"></i><span>Mastercard</span>
+                            </div>
+                            <div class="pm-card">
+                                <i class="fab fa-paypal"></i><span>PayPal</span>
+                            </div>
+                            <div class="pm-card">
+                                <i class="fas fa-money-bill-wave"></i><span>Cash</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
+                <!-- CUSTOMIZATION VIEW -->
                 <div id="view-custom" class="app-view hidden-view">
-                    <div class="placeholder-content">
-                        <i class="fas fa-sliders-h"></i>
-                        <h3>Customization</h3>
-                        <p>Adjust your account settings and preferences.</p>
+                    <div class="view-header">
+                        <h2 data-i18n="customization_title">Personnalisation</h2>
+                        <p data-i18n="customization_sub">Langue et préférences</p>
+                    </div>
+                    <div class="custom-section">
+                        <h4 data-i18n="select_language">Choisir la langue</h4>
+                        <div class="lang-cards">
+                            <button class="lang-card active" data-lang="fr" onclick="setLanguage('fr')">
+                                <span class="flag">🇫🇷</span>
+                                <span>Français</span>
+                            </button>
+                            <button class="lang-card" data-lang="en" onclick="setLanguage('en')">
+                                <span class="flag">🇬🇧</span>
+                                <span>English</span>
+                            </button>
+                            <button class="lang-card" data-lang="ar" onclick="setLanguage('ar')">
+                                <span class="flag">🇲🇦</span>
+                                <span>العربية</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="custom-section">
+                        <h4>Mon compte</h4>
+                        <div class="profile-info">
+                            <div class="profile-avatar-big"><i class="fas fa-user"></i></div>
+                            <div>
+                                <p id="customUsername" style="font-weight:700">Invité</p>
+                                <p style="color:var(--gray);font-size:0.85rem">Etudiant ESTSB</p>
+                            </div>
+                        </div>
+                        <button class="lp-btn-primary" style="margin-top:20px;width:100%;max-width:300px" onclick="doLogout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span data-i18n="logout">Déconnexion</span>
+                        </button>
                     </div>
                 </div>
             </main>

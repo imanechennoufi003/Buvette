@@ -49,17 +49,54 @@ function doRegister() {
     const name = document.getElementById('regName').value.trim();
     const email = document.getElementById('regEmail').value.trim();
     const pass = document.getElementById('regPass').value.trim();
-    if (!name || !email || !pass) { showToast('Veuillez remplir tous les champs'); return; }
-    clientName = name.toUpperCase();
-    launchApp();
+    if (!name || !email || !pass) { showToast('Veuillez remplir tous les champs'); return;
+    }
+    fetch('register.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: name, email, password: pass })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            clientName = name.toUpperCase();
+            sessionStorage.setItem('buvette_user', JSON.stringify({ username: name, id: data.user_id || 1 }));
+            launchApp();
+        } else {
+            showToast(data.message || 'Erreur inscription');
+        }
+    })
+    .catch(() => {
+        // Offline/dev fallback
+        clientName = name.toUpperCase();
+        launchApp();
+    });
 }
 
 function doLogin() {
     const user = document.getElementById('loginUser').value.trim();
     const pass = document.getElementById('loginPass').value.trim();
     if (!user || !pass) { showToast('Veuillez remplir vos identifiants'); return; }
-    clientName = user.toUpperCase();
-    launchApp();
+    fetch('login.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: user, password: pass })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            clientName = (data.user?.username || user).toUpperCase();
+            sessionStorage.setItem('buvette_user', JSON.stringify(data.user || { username: user, id: 1 }));
+            launchApp();
+        } else {
+            showToast(data.message || 'Identifiants incorrects');
+        }
+    })
+    .catch(() => {
+        // Offline/dev fallback
+        clientName = user.toUpperCase();
+        launchApp();
+    });
 }
 
 function launchApp() {
@@ -79,11 +116,6 @@ function doLogout() {
     updateInvoice();
 }
 
-// ============ SIDEBAR NAV ============
-function setNav(el, section) {
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-    el.classList.add('active');
-}
 
 // ============ PRODUCTS ============
 function renderProducts(products) {
@@ -133,6 +165,16 @@ function setNav(btn, sectionId) {
     // Set body class for layout adjustments (e.g. hiding invoice panel)
     document.body.className = '';
     document.body.classList.add('view-mode-' + sectionId);
+
+    // Load dynamic data for each view
+    if (sectionId === 'orders')   loadOrders('pending', 'ordersGrid');
+    if (sectionId === 'history')  loadOrders('completed', 'historyGrid');
+    if (sectionId === 'feedback') loadFeedback();
+
+    // Sync username in customization view
+    const cu = document.getElementById('customUsername');
+    const su = document.getElementById('sidebarUser');
+    if (cu && su) cu.textContent = su.textContent;
 }
 
 function filterCategory(btn, cat) {
@@ -396,3 +438,221 @@ function receiveMessage(text) {
     chatHistory.appendChild(msgDiv);
     chatHistory.scrollTop = chatHistory.scrollHeight; // Scroll to bottom
 }
+
+// ============ ORDERS VIEW ============
+function loadOrders(status, containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = '<div class="orders-loading"><i class="fas fa-spinner fa-spin"></i></div>';
+
+    fetch(`api/get-orders.php?status=${status}`)
+        .then(r => r.json())
+        .then(data => {
+            if (!data.success || !data.orders.length) {
+                container.innerHTML = `
+                    <div class="no-orders-msg">
+                        <i class="fas fa-receipt"></i>
+                        <p>${t('no_orders')}</p>
+                    </div>`;
+                return;
+            }
+            container.innerHTML = data.orders.map(order => {
+                const chips = (order.items || []).map(i =>
+                    `<span class="order-item-chip">${i.quantity}x ${i.name}</span>`
+                ).join('');
+                const date = new Date(order.created_at).toLocaleDateString('fr-FR');
+                const statusLabel = t('order_status_' + order.status) || order.status;
+                const cancelBtn = order.status === 'pending'
+                    ? `<button class="btn-cancel-order" onclick="cancelOrder(${order.id},'${containerId}','${status}')">${t('cancel')}</button>`
+                    : '';
+                return `
+                    <div class="order-card" id="order-${order.id}">
+                        <div class="order-card-left">
+                            <h4>Commande #${order.id} — ${date}</h4>
+                            <p>${order.promo_code ? `Promo: ${order.promo_code}` : ''}</p>
+                            <div class="order-items-preview">${chips || '<span class="order-item-chip">—</span>'}</div>
+                        </div>
+                        <div class="order-card-right">
+                            <span class="order-total">${order.total_price} MAD</span>
+                            <span class="status-badge ${order.status}">${statusLabel}</span>
+                            ${cancelBtn}
+                        </div>
+                    </div>`;
+            }).join('');
+        })
+        .catch(() => {
+            container.innerHTML = '<div class="no-orders-msg"><i class="fas fa-exclamation-circle"></i><p>Erreur de chargement</p></div>';
+        });
+}
+
+function cancelOrder(orderId, containerId, status) {
+    if (!confirm('Annuler cette commande ?')) return;
+    fetch('api/cancel-order.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ order_id: orderId })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            showToast('Commande annulée');
+            loadOrders(status, containerId);
+        } else {
+            showToast(data.message || 'Erreur');
+        }
+    });
+}
+
+// ============ FEEDBACK VIEW ============
+let currentStarRating = 0;
+
+function setStarRating(val) {
+    currentStarRating = val;
+    document.querySelectorAll('#starRating i').forEach((star, idx) => {
+        star.className = idx < val ? 'fas fa-star active' : 'far fa-star';
+    });
+}
+
+function loadFeedback() {
+    const list = document.getElementById('feedbackList');
+    if (!list) return;
+    list.innerHTML = '<div class="orders-loading"><i class="fas fa-spinner fa-spin"></i></div>';
+    fetch('api/get-feedback.php')
+        .then(r => r.json())
+        .then(data => {
+            if (!data.success || !data.feedback.length) {
+                list.innerHTML = `<p style="color:var(--gray);padding:20px">${t('feedback_empty')}</p>`;
+                return;
+            }
+            list.innerHTML = data.feedback.map(fb => {
+                const stars = Array.from({length: 5}, (_, i) =>
+                    `<i class="${i < fb.rating ? 'fas' : 'far'} fa-star"></i>`
+                ).join('');
+                const initial = (fb.username || 'A')[0].toUpperCase();
+                const date = new Date(fb.created_at).toLocaleDateString('fr-FR');
+                return `
+                    <div class="feedback-card">
+                        <div class="feedback-card-header">
+                            <div class="feedback-avatar">${initial}</div>
+                            <div>
+                                <div class="feedback-user">${fb.username || 'Anonyme'}</div>
+                                <div class="feedback-date">${date} — ${fb.product_name || 'Général'}</div>
+                            </div>
+                            <div class="feedback-stars" style="margin-left:auto">${stars}</div>
+                        </div>
+                        <div class="feedback-comment">${fb.comment || ''}</div>
+                    </div>`;
+            }).join('');
+        });
+}
+
+function submitFeedback() {
+    if (currentStarRating === 0) {
+        showToast('Veuillez choisir une note');
+        return;
+    }
+    const comment = document.getElementById('feedbackComment').value.trim();
+    fetch('api/submit-feedback.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rating: currentStarRating, comment })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.success) {
+            showToast('Avis envoyé ! Merci 🎉');
+            document.getElementById('feedbackComment').value = '';
+            setStarRating(0);
+            loadFeedback();
+        } else {
+            showToast(data.message || 'Erreur');
+        }
+    });
+}
+
+// ============ AUDIO RECORDING ============
+let mediaRecorder = null;
+let audioChunks = [];
+let isRecording = false;
+
+function toggleRecording() {
+    if (!isRecording) {
+        startRecording();
+    } else {
+        stopRecording();
+    }
+}
+
+function startRecording() {
+    navigator.mediaDevices.getUserMedia({ audio: true })
+        .then(stream => {
+            mediaRecorder = new MediaRecorder(stream);
+            audioChunks = [];
+            mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+            mediaRecorder.onstop = sendAudioMessage;
+            mediaRecorder.start();
+            isRecording = true;
+            const btn = document.getElementById('btnRecord');
+            const icon = document.getElementById('micIcon');
+            if (btn) btn.classList.add('recording');
+            if (icon) { icon.className = 'fas fa-stop-circle'; }
+            showToast('🎙 Enregistrement…');
+        })
+        .catch(() => showToast('Microphone non autorisé'));
+}
+
+function stopRecording() {
+    if (mediaRecorder && isRecording) {
+        mediaRecorder.stop();
+        mediaRecorder.stream.getTracks().forEach(t => t.stop());
+        isRecording = false;
+        const btn = document.getElementById('btnRecord');
+        const icon = document.getElementById('micIcon');
+        if (btn) btn.classList.remove('recording');
+        if (icon) { icon.className = 'fas fa-microphone'; }
+    }
+}
+
+function sendAudioMessage() {
+    const blob = new Blob(audioChunks, { type: 'audio/webm' });
+    const url  = URL.createObjectURL(blob);
+
+    // Show preview
+    const preview = document.getElementById('voicePreview');
+    if (preview) {
+        preview.src = url;
+        preview.style.display = 'block';
+    }
+
+    // Append to chat immediately (local)
+    const chatHistory = document.getElementById('chatHistory');
+    if (chatHistory) {
+        const timeNow = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'chat-msg right';
+        msgDiv.innerHTML = `
+            <audio controls src="${url}" style="max-width:260px;border-radius:20px"></audio>
+            <div class="chat-time">${timeNow}</div>
+        `;
+        chatHistory.appendChild(msgDiv);
+        chatHistory.scrollTop = chatHistory.scrollHeight;
+    }
+
+    // Upload to server
+    const formData = new FormData();
+    formData.append('audio', blob, 'voice.webm');
+    fetch('api/upload-audio.php', { method: 'POST', body: formData })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                return fetch('api/send-message.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ receiver_id: 2, type: 'audio', audio_url: data.audio_url, content: '[Audio]' })
+                });
+            }
+        })
+        .catch(() => {});
+}
+
+// (setNav is fully defined above, no override needed)
