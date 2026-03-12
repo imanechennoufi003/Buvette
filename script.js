@@ -1,206 +1,90 @@
 // ============ DATA ============
-const MENU = [
-    { id: 1, name: "Jus d'orange", cat: "Boissons", price: 6, img: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=400&q=80", desc: "Jus d'orange frais pressé", badge: "hot" },
-    { id: 2, name: "Jus d'avocat", cat: "Boissons", price: 8, img: "https://images.unsplash.com/photo-1603569283847-aa295f0d016a?w=400&q=80", desc: "Jus d'avocat frais et onctueux", badge: "" },
-    { id: 3, name: "Sandwich thon", cat: "Sandwichs", price: 10, img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&q=80", desc: "Sandwich au thon, crudités et mayonnaise", badge: "" },
-    { id: 4, name: "Sandwich omelette", cat: "Sandwichs", price: 8, img: "https://images.unsplash.com/photo-1628198759083-d5d852028686?w=400&q=80", desc: "Sandwich omelette nature et fromage", badge: "new" },
-    { id: 5, name: "Frites", cat: "Accompagnements", price: 7, img: "https://images.unsplash.com/photo-1576107232684-1279f390859f?w=400&q=80", desc: "Portion de frites dorées", badge: "" },
-    { id: 6, name: "Eau", cat: "Boissons", price: 2, img: "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?w=400&q=80", desc: "Bouteille d'eau fraîche", badge: "" },
+const PRODUCTS = [
+    { id: 1, name: "Beefy Bliss", rating: 5, desc: "Delectus facere exercitationem dolor perspiciatis nulla...", price: 6.90, img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80", highlight: true },
+    { id: 2, name: "Bliss Burger", rating: 5, desc: "Delectus facere exercitationem dolor perspiciatis nulla...", price: 62.01, img: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80" },
+    { id: 3, name: "Roll Rocket", rating: 5, desc: "Delectus facere exercitationem dolor perspiciatis nulla...", price: 5.90, img: "https://images.unsplash.com/photo-1628198759083-d5d852028686?w=400&q=80" },
+    { id: 4, name: "Veggie Voyage", rating: 4, desc: "Delectus facere exercitationem dolor perspiciatis nulla...", price: 2.90, img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80" },
+    { id: 5, name: "Chicken Mcnuggets", rating: 5, desc: "Delectus facere exercitationem dolor perspiciatis nulla...", price: 25.90, img: "https://images.unsplash.com/photo-1562967914-608f82629710?w=400&q=80" },
+    { id: 6, name: "Supreme Symphony", rating: 5, desc: "Delectus facere exercitationem dolor perspiciatis nulla...", price: 12.01, img: "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&q=80" },
+    { id: 7, name: "Pepperoni Paradise", rating: 5, desc: "Delectus facere exercitationem dolor perspiciatis nulla...", price: 32.90, img: "https://images.unsplash.com/photo-1588144211603-9a3b2a59f5b6?w=400&q=80" },
+    { id: 8, name: "Pepperoni", rating: 4, desc: "Delectus facere exercitationem dolor perspiciatis nulla...", price: 22.68, img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&q=80" },
+    { id: 9, name: "Classic Combo", rating: 5, desc: "Burger, fries, and a refreshing drink.", price: 15.50, img: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80" },
+    { id: 10, name: "Spicy Chicken Box", rating: 4, desc: "Spicy fried chicken strips with dipping.", price: 18.00, img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&q=80" },
+    { id: 11, name: "Cheese Pizza Slice", rating: 5, desc: "Extra cheese and a crispy crust.", price: 5.00, img: "https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?w=400&q=80" },
+    { id: 12, name: "French Fries", rating: 4, desc: "Golden crinkle cut french fries.", price: 4.50, img: "https://images.unsplash.com/photo-1576107232684-1279f390859f?w=400&q=80" }
 ];
 
-const ORDERS_DATA = [
-    { id: "#1099", name: "imane chennoufi", items: "Burger + Frites", total: "35", status: "completed", time: "14:32" },
-    { id: "#1098", name: "nadia dahoune", items: "Pizza Pepperoni", total: "25", status: "pending", time: "14:28" },
-    { id: "#1097", name: "Ibrahim lotfi", items: "Poulet Frit x2", total: "30", status: "completed", time: "14:10" },
-    { id: "#1096", name: "amine karim", items: "Brochettes + Jus", total: "32", status: "cancelled", time: "13:55" },
-    { id: "#1095", name: "Ousmane berrada", items: "Burger Spécial", total: "40", status: "completed", time: "13:40" },
-    { id: "#1094", name: "Mariama Chami", items: "Tiramisu + Coca", total: "20", status: "pending", time: "13:22" },
-];
-
-const POPULAR = [
-    { name: "Burger Classique", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=96&q=80", sold: 145, pct: 90, price: "40 DH" },
-    { name: "Pizza Pepperoni", img: "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=96&q=80", sold: 98, pct: 65, price: "25 DH" },
-    { name: "Poulet Frit", img: "https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=96&q=80", sold: 87, pct: 55, price: "20 DH" },
-    { name: "Frites Classiques", img: "https://images.unsplash.com/photo-1576107232684-1279f390859f?w=96&q=80", sold: 76, pct: 48, price: "5 DH" },
-];
+// ============ LOGIN ============
+function doLogin() {
+    const emailStr = document.getElementById('loginEmail').value.trim();
+    const pass = document.getElementById('loginPass').value.trim();
+    const passConfirm = document.getElementById('loginPassConfirm').value.trim();
+    
+    if(!emailStr || !pass || !passConfirm) {
+        showToast('Veuillez remplir tous les champs');
+        return;
+    }
+    
+    if(pass !== passConfirm) {
+        showToast('Les mots de passe ne correspondent pas');
+        return;
+    }
+    
+    // Switch to app
+    document.getElementById('loginPage').classList.remove('active');
+    document.getElementById('appPage').classList.add('active');
+    
+    // Simple mock to extract name if email
+    clientName = emailStr.includes('@') ? emailStr.split('@')[0].toUpperCase() : emailStr.toUpperCase();
+    showToast('Bienvenue, ' + clientName + '!');
+}
 
 // ============ STATE ============
 let cart = [];
-let currentUser = "Admin";
-let orderCount = 1099;
-let allOrders = [...ORDERS_DATA];
+let discount = 0; // Discount percentage
+let clientName = "IMANE";
+let ticketCounter = 2763;
 
-// ============ LOGIN ============
-function switchTab(tab) {
-    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === (tab === 'login' ? 0 : 1)));
-    document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
-    document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
-}
+// ============ INIT ============
+document.addEventListener("DOMContentLoaded", () => {
+    renderProducts();
+});
 
-function doLogin() {
-    const u = document.getElementById('loginUser').value.trim();
-    const p = document.getElementById('loginPass').value.trim();
-    const err = document.getElementById('loginError');
-    if (!u || !p) { err.style.display = 'block'; err.innerHTML = '<i class="fas fa-exclamation-circle"></i> Veuillez remplir tous les champs'; return; }
-
-    fetch('login.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: u, password: p })
-    })
-        .then(res => res.json())
-        .then(data => {
-            if (data.success) {
-                err.style.display = 'none';
-                currentUser = data.user.username;
-                document.getElementById('userName').textContent = currentUser;
-                document.getElementById('userAvatar').textContent = currentUser.charAt(0).toUpperCase();
-                showApp();
-            } else {
-                err.style.display = 'block';
-                err.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + data.message;
-            }
-        })
-        .catch(error => {
-            err.style.display = 'block';
-            err.innerHTML = '<i class="fas fa-exclamation-circle"></i> Erreur de connexion';
-        });
-}
-
-function doRegister() {
-    const u = document.getElementById('regUser').value.trim();
-    const e = document.getElementById('regEmail').value.trim();
-    const p = document.getElementById('regPass').value.trim();
-    if (!u || !e || !p) { showToast('Remplissez tous les champs!'); return; }
-
-    fetch('register.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: u, email: e, password: p })
-    })
-        .then(res => res.json())
-        .then(data => {
-            if (data.success) {
-                currentUser = data.user.username;
-                document.getElementById('userName').textContent = currentUser;
-                document.getElementById('userAvatar').textContent = currentUser.charAt(0).toUpperCase();
-                showApp();
-            } else {
-                showToast(data.message);
-            }
-        })
-        .catch(error => {
-            showToast('Erreur lors de la création du compte');
-        });
-}
-
-function showApp() {
-    document.getElementById('loginPage').classList.remove('active');
-    document.getElementById('appPage').classList.add('active');
-    const now = new Date();
-    document.getElementById('sectionDate').textContent = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    renderAll();
-    setTimeout(() => showToast('Bienvenue, ' + currentUser + ''), 600);
-}
-
-// ============ NAVIGATION ============
-function showSection(name, el) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.getElementById('sec-' + name).classList.add('active');
-    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-    if (el) el.classList.add('active');
-    const titles = { dashboard: 'Tableau de bord', menu: 'Menu', orders: 'Commandes', stats: 'Statistiques', settings: 'Paramètres' };
-    document.getElementById('sectionTitle').textContent = titles[name] || name;
-}
-
-// ============ RENDER DASHBOARD ============
-function renderDashboard() {
-    // Orders
-    const ol = document.getElementById('orderList');
-    ol.innerHTML = ORDERS_DATA.slice(0, 5).map(o => `
-    <div class="order-row">
-      <div class="order-num">${o.id}</div>
-      <div class="order-info">
-        <div class="order-name">${o.name}</div>
-        <div class="order-items">${o.items}</div>
-      </div>
-      <div class="order-price">${o.total} DH</div>
-      <span class="status ${o.status}">${o.status === 'completed' ? 'Completed' : o.status === 'pending' ? 'En attente' : 'Annulée'}</span>
-    </div>`).join('');
-    // Popular
-    const pl = document.getElementById('popularList');
-    pl.innerHTML = POPULAR.map(p => `
-    <div class="pop-item">
-      <div class="pop-img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
-      <div class="pop-info">
-        <div class="pop-name">${p.name}</div>
-        <div class="pop-sold">${p.sold} vendus</div>
-        <div class="bar-wrap"><div class="bar" style="width:${p.pct}%"></div></div>
-      </div>
-      <div class="pop-price">${p.price}</div>
-    </div>`).join('');
-}
-
-// ============ RENDER MENU ============
-function renderMenu(cat = 'Tous') {
-    const cats = ['Tous', ...new Set(MENU.map(m => m.cat))];
-    document.getElementById('catTabs').innerHTML = cats.map(c => `
-    <button class="cat-tab ${c === cat ? 'active' : ''}" onclick="renderMenu('${c}')">${c}</button>`).join('');
-    const items = cat === 'Tous' ? MENU : MENU.filter(m => m.cat === cat);
-    document.getElementById('menuGrid').innerHTML = items.map(m => `
-    <div class="menu-card" onclick="addToCart(${m.id})">
-      <div class="menu-img">
-        <img src="${m.img}" alt="${m.name}" loading="lazy">
-        ${m.badge ? `<span class="menu-badge badge-${m.badge}">${m.badge === 'hot' ? ' Hot' : 'Nouveau'}</span>` : ''}
-      </div>
-      <div class="menu-body">
-        <div class="menu-name">${m.name}</div>
-        <div class="menu-desc">${m.desc}</div>
-        <div class="menu-footer">
-          <div class="menu-price">${m.price.toLocaleString('fr-FR')} DH</div>
-          <button class="add-btn" onclick="event.stopPropagation();addToCart(${m.id})"><i class="fas fa-plus"></i></button>
+function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    grid.innerHTML = PRODUCTS.map(p => `
+        <div class="product-card ${p.highlight ? 'highlight' : ''}">
+            <button class="like-btn"><i class="far fa-heart"></i></button>
+            <img class="prod-img" src="${p.img}" alt="${p.name}" loading="lazy">
+            <h3 class="prod-title">${p.name}</h3>
+            <div class="prod-rating">
+                ${'<i class="fas fa-star"></i>'.repeat(Math.floor(p.rating))}
+                <span>(${p.rating})</span>
+            </div>
+            <p class="prod-desc">${p.desc}</p>
+            <div class="prod-footer">
+                <span class="prod-price">${p.price.toFixed(2)}$</span>
+                <button class="add-cart-btn" onclick="addToCart(${p.id})">
+                    <i class="fas fa-shopping-cart"></i>
+                </button>
+            </div>
         </div>
-      </div>
-    </div>`).join('');
-}
-
-// ============ RENDER ORDERS ============
-function renderOrders(filter = 'all') {
-    const rows = filter === 'all' ? allOrders : allOrders.filter(o => o.status === filter);
-    document.getElementById('ordersTable').innerHTML = rows.map(o => `
-    <div class="table-row">
-      <span style="color:var(--accent);font-weight:700">${o.id}</span>
-      <div class="customer">
-        <div class="cust-avatar">${o.name.charAt(0)}</div>
-        <span>${o.name}</span>
-      </div>
-      <span>${o.items}</span>
-      <span style="color:var(--gold);font-weight:700">${o.total} DH</span>
-      <span class="status ${o.status}">${o.status === 'completed' ? 'Complétée' : o.status === 'pending' ? 'En attente' : 'Annulée'}</span>
-      <span style="color:var(--sub)">${o.time}</span>
-    </div>`).join('') || `<div style="text-align:center;padding:40px;color:var(--sub)">Aucune commande trouvée</div>`;
-}
-
-function filterOrders(f, el) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    el.classList.add('active');
-    renderOrders(f);
+    `).join('');
 }
 
 // ============ CART ============
 function addToCart(id) {
-    const item = MENU.find(m => m.id === id);
+    const item = PRODUCTS.find(p => p.id === id);
     const ex = cart.find(c => c.id === id);
     if (ex) ex.qty++;
     else cart.push({ ...item, qty: 1 });
     updateCartBadge();
-    showToast('ajouté ' + item.name + ' ajouté au panier!');
+    showToast(item.name + ' ajouté au panier!');
 }
 
 function updateCartBadge() {
     const total = cart.reduce((a, c) => a + c.qty, 0);
     document.getElementById('cartCount').textContent = total;
-    document.getElementById('cartBadge').textContent = total;
 }
 
 function openCart() {
@@ -215,16 +99,19 @@ function closeCart() {
 function renderCart() {
     const ci = document.getElementById('cartItems');
     const cs = document.getElementById('cartSummary');
+    
     if (!cart.length) {
-        ci.innerHTML = '<div class="empty-cart"><i class="fas fa-shopping-cart"></i><br>Votre panier est vide<br><small>Parcourez le menu pour ajouter des articles</small></div>';
-        cs.innerHTML = ''; return;
+        ci.innerHTML = '<div style="text-align:center; padding:40px; color:#aaa;">Votre panier est vide</div>';
+        cs.innerHTML = ''; 
+        return;
     }
+    
     ci.innerHTML = cart.map(c => `
     <div class="cart-item">
       <div class="cart-item-img"><img src="${c.img}" alt="${c.name}"></div>
       <div class="cart-item-info">
         <div class="cart-item-name">${c.name}</div>
-        <div class="cart-item-price">${(c.price * c.qty).toLocaleString('fr-FR')} DH</div>
+        <div class="cart-item-price">${(c.price * c.qty).toFixed(2)}$</div>
       </div>
       <div class="qty-ctrl">
         <button class="qty-btn" onclick="changeQty(${c.id},-1)"><i class="fas fa-minus"></i></button>
@@ -232,14 +119,8 @@ function renderCart() {
         <button class="qty-btn" onclick="changeQty(${c.id},1)"><i class="fas fa-plus"></i></button>
       </div>
     </div>`).join('');
-    const sub = cart.reduce((a, c) => a + c.price * c.qty, 0);
-    const delivery = 500;
-    const total = sub + delivery;
-    cs.innerHTML = `
-    <div class="summary-row"><span>Sous-total</span><span>${sub.toLocaleString('fr-FR')} DH</span></div>
-    <div class="summary-row"><span>Frais de service</span><span>${delivery.toLocaleString('fr-FR')} DH</span></div>
-    <div class="summary-row total"><span>TOTAL</span><span>${total.toLocaleString('fr-FR')} DH</span></div>
-    <button class="btn-order" onclick="confirmOrder()"><i class="fas fa-check-circle"></i> Confirmer la commande</button>`;
+    
+    updateSummary();
 }
 
 function changeQty(id, delta) {
@@ -250,41 +131,159 @@ function changeQty(id, delta) {
     renderCart();
 }
 
-function confirmOrder() {
-    orderCount++;
-    const now = new Date();
-    const h = now.getHours().toString().padStart(2, '0');
-    const m = now.getMinutes().toString().padStart(2, '0');
-    const items = cart.map(c => c.name).join(', ');
-    const total = cart.reduce((a, c) => a + c.price * c.qty, 0);
-    allOrders.unshift({
-        id: '#' + orderCount, name: currentUser, items,
-        total: total.toLocaleString('fr-FR'), status: 'pending', time: h + ':' + m
-    });
-    cart = [];
-    updateCartBadge();
+function applyPromo() {
+    const code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
+    if (code === 'ESTSB10') {
+        discount = 0.10;
+        showToast('Code Promo appliqué (-10%)');
+    } else if (code === 'IMANE') {
+        discount = 0.20;
+        showToast('Code Promo appliqué (-20%)');
+    } else {
+        discount = 0;
+        showToast('Code Promo invalide');
+    }
+    updateSummary();
+}
+
+function updateSummary() {
+    const cs = document.getElementById('cartSummary');
+    if (!cart.length) { cs.innerHTML = ''; return; }
+    
+    const sub = cart.reduce((a, c) => a + c.price * c.qty, 0);
+    const discountAmt = sub * discount;
+    const total = sub - discountAmt;
+    
+    cs.innerHTML = `
+    <div class="summary-row"><span>Sous-total</span><span>${sub.toFixed(2)}$</span></div>
+    ${discountAmt > 0 ? `<div class="summary-row" style="color:var(--red)"><span>Remise</span><span>-${discountAmt.toFixed(2)}$</span></div>` : ''}
+    <div class="summary-row total"><span>TOTAL</span><span>${total.toFixed(2)}$</span></div>
+    <button class="btn-order" onclick="openPaymentModal()"><i class="fas fa-credit-card"></i> Payer maintenant</button>`;
+}
+
+// ============ PAYMENT MODAL ============
+function openPaymentModal() {
+    if(!cart.length) return;
     closeCart();
-    document.getElementById('orderNum').textContent = '#' + orderCount;
-    document.getElementById('orderModal').classList.add('open');
-    renderOrders();
+    document.getElementById('paymentModal').classList.add('open');
+    updateVisualizer();
 }
 
-function closeOrderModal() {
-    document.getElementById('orderModal').classList.remove('open');
-    showSection('orders', document.querySelectorAll('.nav-item')[2]);
+function closePaymentModal() {
+    document.getElementById('paymentModal').classList.remove('open');
 }
 
-// ============ LOGOUT ============
-function confirmLogout() { document.getElementById('logoutModal').classList.add('open') }
-function closeModal() { document.getElementById('logoutModal').classList.remove('open') }
-function doLogout() {
-    closeModal();
-    cart = []; updateCartBadge();
-    document.getElementById('appPage').classList.remove('active');
-    document.getElementById('loginPage').classList.add('active');
-    document.getElementById('loginUser').value = '';
-    document.getElementById('loginPass').value = '';
-    document.getElementById('loginError').style.display = 'none';
+function updateVisualizer() {
+    let num = document.getElementById('ccNum').value || '1111 1111 1111 1111';
+    let name = document.getElementById('ccName').value || 'IMANE';
+    let month = document.getElementById('ccMonth').value || '04';
+    let year = document.getElementById('ccYear').value || '30';
+    
+    document.getElementById('visCardNum').textContent = num;
+    document.getElementById('visCardName').textContent = name.toUpperCase();
+    document.getElementById('visCardExp').textContent = month + '/' + year.substring(0, 2);
+    
+    clientName = name.toUpperCase();
+}
+
+function processPayment() {
+    // Validate quickly
+    const num = document.getElementById('ccNum').value;
+    if(num.length < 16) {
+        showToast('Veuillez entrer un numéro de carte valide');
+        return;
+    }
+    
+    showToast('Paiement traité avec succès!');
+    closePaymentModal();
+    
+    setTimeout(() => {
+        generateReceipt();
+    }, 500);
+}
+
+// ============ RECEIPT MODAL ============
+function generateReceipt() {
+    ticketCounter++;
+    
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString('en-GB');
+    
+    document.getElementById('rTicketNum').textContent = 'V-' + now.getFullYear() + (now.getMonth()+1).toString().padStart(2, '0') + now.getDate().toString().padStart(2, '0') + '-' + ticketCounter;
+    document.getElementById('rDate').textContent = dateStr;
+    document.getElementById('rClient').textContent = clientName;
+    
+    const itemsBody = document.getElementById('rItemsBody');
+    itemsBody.innerHTML = cart.map(c => `
+        <tr>
+            <td>${c.qty}</td>
+            <td>${c.name}</td>
+            <td style="text-align: right">${c.price.toFixed(2)}</td>
+            <td style="text-align: right">${(c.price * c.qty).toFixed(2)}</td>
+        </tr>
+    `).join('');
+    
+    const sub = cart.reduce((a, c) => a + c.price * c.qty, 0);
+    const discountAmt = sub * discount;
+    const total = sub - discountAmt;
+    
+    // Convert to MAD just for styling matching the client's photo (5.90$ -> MAD equivalent)
+    // Let's assume 1$ = 10 MAD for display, or just display as MAD
+    const subMad = sub * 10;
+    const discMad = discountAmt * 10;
+    const totalMad = total * 10;
+    
+    document.getElementById('rSub').textContent = subMad.toFixed(2) + ' MAD';
+    document.getElementById('rDisc').textContent = discMad.toFixed(2) + ' MAD';
+    document.getElementById('rTotal').textContent = totalMad.toFixed(2) + ' MAD';
+    document.getElementById('rRecu').textContent = totalMad.toFixed(2) + ' MAD';
+    
+    // TVA Logic (Assume 20% TVA of HT meaning TTC = HT * 1.2 => HT = TTC / 1.2)
+    const ht = totalMad / 1.2;
+    const tva = totalMad - ht;
+    
+    document.getElementById('rHt').textContent = ht.toFixed(2);
+    document.getElementById('rTva').textContent = tva.toFixed(2);
+    
+    // Loyalty
+    document.getElementById('rNewSolde').textContent = (28.13 + (totalMad / 100)).toFixed(2);
+    
+    // Random Barcode
+    document.getElementById('rBarcodeNum').textContent = now.getFullYear() + Math.random().toString().slice(2, 18);
+    
+    // Show Modal
+    document.getElementById('receiptModal').classList.add('open');
+    
+    // Clear Cart
+    cart = [];
+    discount = 0;
+    updateCartBadge();
+}
+
+function downloadPDF() {
+    // Hide buttons, print, show buttons
+    const btn = document.querySelector('.btn-download');
+    const closeBtns = document.querySelectorAll('.close-modal-btn, .close-btn');
+    
+    btn.style.display = 'none';
+    closeBtns.forEach(b => b.style.display = 'none');
+    
+    // To only print the receipt we inject a class print-mode
+    document.body.classList.add('print-receipt');
+    
+    window.print();
+    
+    // Restore
+    btn.style.display = 'flex';
+    closeBtns.forEach(b => b.style.display = 'flex');
+    document.body.classList.remove('print-receipt');
+    
+    showToast('Téléchargement PDF...');
+    
+    // Close modal after
+    setTimeout(() => {
+        document.getElementById('receiptModal').classList.remove('open');
+    }, 1500);
 }
 
 // ============ TOAST ============
@@ -296,18 +295,3 @@ function showToast(msg) {
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
 }
-
-// ============ INIT ============
-function renderAll() {
-    renderDashboard();
-    renderMenu();
-    renderOrders();
-}
-
-// Enter key on login
-document.addEventListener('keypress', e => {
-    if (e.key === 'Enter' && document.getElementById('loginPage').classList.contains('active')) {
-        const tab = document.getElementById('loginForm').style.display !== 'none';
-        if (tab) doLogin(); else doRegister();
-    }
-});

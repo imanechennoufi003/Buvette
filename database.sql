@@ -44,6 +44,29 @@ CREATE TABLE IF NOT EXISTS order_items (
     FOREIGN KEY (product_id) REFERENCES products(id)
 );
 
+CREATE TABLE IF NOT EXISTS promo_codes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(50) NOT NULL UNIQUE,
+    discount_percent INT NOT NULL,
+    discount_amount INT,
+    max_uses INT,
+    uses_count INT DEFAULT 0,
+    active BOOLEAN DEFAULT true,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    expires_at DATETIME
+);
+
+ALTER TABLE orders ADD COLUMN promo_code VARCHAR(50);
+ALTER TABLE orders ADD COLUMN promo_discount INT DEFAULT 0;
+ALTER TABLE orders ADD COLUMN card_number VARCHAR(20);
+ALTER TABLE orders ADD COLUMN card_holder VARCHAR(100);
+ALTER TABLE orders ADD COLUMN payment_date TIMESTAMP;
+
+INSERT INTO promo_codes (code, discount_percent, max_uses, active) VALUES
+('BIENVENUE', 10, 100, true),
+('ETUDIANT', 15, 200, true),
+('FRIENDS20', 20, 50, true);
+
 INSERT INTO categories (name) VALUES 
 ('Boissons'),
 ('Sandwichs'),
