@@ -68,17 +68,41 @@ INSERT INTO promo_codes (code, discount_percent, max_uses, active) VALUES
 ('FRIENDS20', 20, 50, true);
 
 INSERT INTO categories (name) VALUES 
-('Boissons'),
-('Sandwichs'),
-('Accompagnements');
+('Plat Principal'),
+('Desert'),
+('Bol Fruits'),
+('Boissans'),
+('Menu Spécial');
 
 INSERT INTO products (category_id, name, description, price, image_url, badge) VALUES
-(1, "Jus d'orange", "Jus d'orange frais pressé", 6, "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=400&q=80", "hot"),
-(1, "Jus d'avocat", "Jus d'avocat frais et onctueux", 8, "https://images.unsplash.com/photo-1603569283847-aa295f0d016a?w=400&q=80", ""),
-(2, "Sandwich thon", "Sandwich au thon, crudités et mayonnaise", 10, "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&q=80", ""),
-(2, "Sandwich omelette", "Sandwich omelette nature et fromage", 8, "https://images.unsplash.com/photo-1628198759083-d5d852028686?w=400&q=80", "new"),
-(3, "Frites", "Portion de frites dorées", 7, "https://images.unsplash.com/photo-1576107232684-1279f390859f?w=400&q=80", ""),
-(1, "Eau", "Bouteille d'eau fraîche", 2, "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?w=400&q=80", "");
+(1, "Sandwitch Omelette", "Omelette moelleuse dans un pain frais", 5, "https://images.unsplash.com/photo-1628198759083-d5d852028686?w=400&q=80", ""),
+(1, "Sandwitch Thon", "Thon, crudites et mayonnaise", 8, "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&q=80", ""),
+(1, "Sandwitch Poulet", "Poulet marine grille avec sauce", 10, "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&q=80", ""),
+(1, "Mini Pizza", "Petite pizza margarita fondante", 5, "https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?w=400&q=80", ""),
+(1, "Pizza Thon", "Pizza au thon, olives et fromage", 15, "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&q=80", ""),
+(1, "Pizza Poulet", "Pizza au poulet, champignons et fromage", 17, "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80", ""),
+(1, "Pizza Viande Hachee", "Pizza classique a la viande hachee", 20, "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80", ""),
+(1, "Pizza Morceaux", "Part de pizza fondante et gouteuse", 5, "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80", ""),
+(1, "Hamburger Simplet", "Steak hache, salade, tomate et sauce", 15, "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80", ""),
+(1, "Hamburger Extras", "Double steak, fromage et supplements", 20, "https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80", ""),
+(1, "Frites", "Frites dorees et croustillantes", 5, "https://images.unsplash.com/photo-1576107232684-1279f390859f?w=400&q=80", ""),
+(1, "Sauces", "Assortiment de sauces au choix", 2, "https://images.unsplash.com/photo-1472476443507-c7a5948772fc?w=400&q=80", ""),
+(2, "Cake Morceaux", "Delicieuse part de cake fait maison", 5, "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80", ""),
+(3, "Pomme", "Pomme fraiche et croquante", 3, "https://images.unsplash.com/photo-1560806887-1e4cd0b6bcc6?w=400&q=80", ""),
+(3, "Orange", "Orange juteuse et sucree", 3, "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?w=400&q=80", ""),
+(3, "Banane", "Banane douce pleine d'energie", 3, "https://images.unsplash.com/photo-1571501679680-a971d73d8bc2?w=400&q=80", ""),
+(4, "Ice Coffee", "Cafe glace rafraichissant", 8, "https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=400&q=80", ""),
+(4, "Cafe Normal", "Cafe noir classique", 7, "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80", ""),
+(4, "Cappochino", "Cafe mousseux au lait", 10, "https://images.unsplash.com/photo-1534778101976-62847782c213?w=400&q=80", ""),
+(4, "Cafe Italiano", "Expresso intense a l'italienne", 7, "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=400&q=80", ""),
+(4, "Milk Shake", "Boisson cremeuse et onctueuse", 10, "https://images.unsplash.com/photo-1572490122747-3968b75bb8fc?w=400&q=80", ""),
+(4, "Jus panache", "Melange fruite rafraichissant", 10, "https://images.unsplash.com/photo-1622597467836-f38240662c89?w=400&q=80", ""),
+(4, "Jus d'avocat", "Jus d'avocat riche et veloute", 10, "https://images.unsplash.com/photo-1603569283847-aa295f0d016a?w=400&q=80", ""),
+(4, "Jus d'orange", "Pur jus presse d'oranges", 8, "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=400&q=80", ""),
+(4, "Eau Minerale", "Bouteille d'eau fraiche", 2, "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?w=400&q=80", ""),
+(4, "Hotchocolate", "Chocolat chaud reconfortant", 8, "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=400&q=80", ""),
+(5, "Couscous", "Couscous traditionnel aux legumes", 20, "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&q=80", ""),
+(5, "Laben", "Lait fermente frais", 5, "https://images.unsplash.com/photo-1556881286-fc6915169721?w=400&q=80", "");
 
 -- ========== MESSAGES TABLE ==========
 CREATE TABLE IF NOT EXISTS messages (

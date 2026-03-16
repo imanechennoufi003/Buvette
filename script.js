@@ -1,21 +1,32 @@
 // ============ DATA ============
 const PRODUCTS = [
-    { id: 1, name: "Beefy Bliss Burger", desc: "Juicy beef patty with fresh lettuce and tomato", rating: 5, reviews: 2540, price: 55.00, unit: "1 pc", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80", category: "burger" },
-    { id: 2, name: "Meat Burger", desc: "Double meat patty with cheddar and pickles", rating: 5, reviews: 2540, price: 45.00, unit: "1 pc", img: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80", category: "burger" },
-    { id: 3, name: "Cheese Burger", desc: "Classic cheeseburger with special sauce", rating: 4, reviews: 2540, price: 35.00, unit: "1 pc", img: "https://images.unsplash.com/photo-1628198759083-d5d852028686?w=400&q=80", category: "burger" },
-    { id: 4, name: "Veggie Burger", desc: "Plant-based patty with avocado and greens", rating: 5, reviews: 2540, price: 25.00, unit: "1 pc", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80", category: "burger" },
-    { id: 5, name: "Chicken Mcnuggets", desc: "Crispy golden nuggets with dipping sauce", rating: 5, reviews: 1810, price: 30.00, unit: "6 pcs", img: "https://images.unsplash.com/photo-1562967914-608f82629710?w=400&q=80", category: "chicken" },
-    { id: 6, name: "Spicy Chicken Box", desc: "Spiced chicken strips with coleslaw", rating: 4, reviews: 1200, price: 38.00, unit: "1 box", img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&q=80", category: "chicken" },
-    { id: 7, name: "Pepperoni Pizza", desc: "Crispy crust loaded with pepperoni and mozzarella", rating: 5, reviews: 3000, price: 65.00, unit: "8 slices", img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&q=80", category: "pizza" },
-    { id: 8, name: "Cheese Pizza Slice", desc: "Golden cheesy slice fresh from the oven", rating: 4, reviews: 850, price: 15.00, unit: "1 slice", img: "https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?w=400&q=80", category: "pizza" },
-    { id: 9, name: "Classic Fries", desc: "Golden crispy fries with sea salt", rating: 4, reviews: 1400, price: 12.00, unit: "1 box", img: "https://images.unsplash.com/photo-1576107232684-1279f390859f?w=400&q=80", category: "fries" },
-    { id: 10, name: "Garlic Fries", desc: "Fries tossed in garlic butter and herbs", rating: 5, reviews: 900, price: 15.00, unit: "1 box", img: "https://images.unsplash.com/photo-1562802378-063ec186a863?w=400&q=80", category: "fries" },
-    { id: 11, name: "Coca-Cola", desc: "Ice cold refreshing classic cola", rating: 5, reviews: 5000, price: 8.00, unit: "1 can", img: "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=400&q=80", category: "drink" },
-    { id: 12, name: "Orange Juice", desc: "Freshly squeezed natural orange juice", rating: 4, reviews: 780, price: 10.00, unit: "1 glass", img: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=400&q=80", category: "drink" },
-    { id: 13, name: "Donut Glazed", desc: "Soft glazed donut with sugar coating", rating: 5, reviews: 2100, price: 10.00, unit: "2 pcs", img: "https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?w=400&q=80", category: "donut" },
-    { id: 14, name: "Bean Burger", desc: "Hearty bean patty with smoky BBQ sauce", rating: 5, reviews: 1900, price: 40.00, unit: "1 pc", img: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=400&q=80", category: "burger" },
-    { id: 15, name: "Wild Salmon Roll", desc: "Fresh salmon with avocado and sesame", rating: 4, reviews: 750, price: 70.00, unit: "3 pcs", img: "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?w=400&q=80", category: "burger" },
-    { id: 16, name: "Hot Dog", desc: "Classic frankfurter in a toasted brioche bun", rating: 4, reviews: 1350, price: 22.00, unit: "1 pc", img: "https://images.unsplash.com/photo-1612392062631-94ec06c3c78d?w=400&q=80", category: "burger" }
+    { id: 2, name: "Sandwitch Thon", desc: "Thon, crudites et mayonnaise", rating: 5, reviews: 340, price: 8, unit: "1 pc", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&q=80", category: "plat" },
+    { id: 3, name: "Sandwitch Poulet", desc: "Poulet marine grille avec sauce", rating: 5, reviews: 410, price: 10, unit: "1 pc", img: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&q=80", category: "plat" },
+    { id: 4, name: "Mini Pizza", desc: "Petite pizza margarita fondante", rating: 4, reviews: 150, price: 5, unit: "1 pc", img: "https://images.unsplash.com/photo-1598514982205-f36b96d1e8d4?w=400&q=80", category: "plat" },
+    { id: 5, name: "Pizza Thon", desc: "Pizza au thon, olives et fromage", rating: 5, reviews: 290, price: 15, unit: "1 pc", img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&q=80", category: "plat" },
+    { id: 6, name: "Pizza Poulet", desc: "Pizza au poulet, champignons et fromage", rating: 4, reviews: 180, price: 17, unit: "1 pc", img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80", category: "plat" },
+    { id: 7, name: "Pizza Viande Hachee", desc: "Pizza classique a la viande hachee", rating: 5, reviews: 450, price: 20, unit: "1 pc", img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80", category: "plat" },
+    { id: 8, name: "Pizza Morceaux", desc: "Part de pizza fondante et gouteuse", rating: 4, reviews: 110, price: 5, unit: "1 slice", img: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80", category: "plat" },
+    { id: 9, name: "Hamburger Simplet", desc: "Steak hache, salade, tomate et sauce", rating: 5, reviews: 520, price: 15, unit: "1 pc", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80", category: "plat" },
+    { id: 10, name: "Hamburger Extras", desc: "Double steak, fromage et supplements", rating: 5, reviews: 630, price: 20, unit: "1 pc", img: "https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&q=80", category: "plat" },
+    { id: 11, name: "Frites", desc: "Frites dorees et croustillantes", rating: 4, reviews: 890, price: 5, unit: "1 portion", img: "https://images.unsplash.com/photo-1576107232684-1279f390859f?w=400&q=80", category: "plat" },
+    { id: 12, name: "Sauces", desc: "Assortiment de sauces au choix", rating: 5, reviews: 100, price: 2, unit: "1 portion", img: "https://images.unsplash.com/photo-1472476443507-c7a5948772fc?w=400&q=80", category: "plat" },
+    { id: 13, name: "Cake Morceaux", desc: "Delicieuse part de cake fait maison", rating: 5, reviews: 320, price: 5, unit: "1 pc", img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80", category: "desert" },
+    { id: 14, name: "Pomme", desc: "Pomme fraiche et croquante", rating: 5, reviews: 120, price: 3, unit: "1 pc", img: "https://images.unsplash.com/photo-1560806887-1e4cd0b6bcc6?w=400&q=80", category: "fruits" },
+    { id: 15, name: "Orange", desc: "Orange juteuse et sucree", rating: 4, reviews: 80, price: 3, unit: "1 pc", img: "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?w=400&q=80", category: "fruits" },
+    { id: 16, name: "Banane", desc: "Banane douce pleine d'energie", rating: 5, reviews: 150, price: 3, unit: "1 pc", img: "https://images.unsplash.com/photo-1571501679680-a971d73d8bc2?w=400&q=80", category: "fruits" },
+    { id: 17, name: "Ice Coffee", desc: "Cafe glace rafraichissant", rating: 5, reviews: 540, price: 8, unit: "1 verre", img: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=400&q=80", category: "boissons" },
+    { id: 18, name: "Cafe Normal", desc: "Cafe noir classique", rating: 4, reviews: 820, price: 7, unit: "1 tasse", img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80", category: "boissons" },
+    { id: 19, name: "Cappochino", desc: "Cafe mousseux au lait", rating: 5, reviews: 490, price: 10, unit: "1 tasse", img: "https://images.unsplash.com/photo-1534778101976-62847782c213?w=400&q=80", category: "boissons" },
+    { id: 20, name: "Cafe Italiano", desc: "Expresso intense a l'italienne", rating: 5, reviews: 310, price: 7, unit: "1 tasse", img: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=400&q=80", category: "boissons" },
+    { id: 21, name: "Milk Shake", desc: "Boisson cremeuse et onctueuse", rating: 4, reviews: 430, price: 10, unit: "1 verre", img: "https://images.unsplash.com/photo-1572490122747-3968b75bb8fc?w=400&q=80", category: "boissons" },
+    { id: 22, name: "Jus panache", desc: "Melange fruite rafraichissant", rating: 5, reviews: 250, price: 10, unit: "1 verre", img: "https://images.unsplash.com/photo-1622597467836-f38240662c89?w=400&q=80", category: "boissons" },
+    { id: 23, name: "Jus d'avocat", desc: "Jus d'avocat riche et veloute", rating: 5, reviews: 670, price: 10, unit: "1 verre", img: "https://images.unsplash.com/photo-1603569283847-aa295f0d016a?w=400&q=80", category: "boissons" },
+    { id: 24, name: "Jus d'orange", desc: "Pur jus presse d'oranges", rating: 4, reviews: 590, price: 8, unit: "1 verre", img: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=400&q=80", category: "boissons" },
+    { id: 25, name: "Eau Minerale", desc: "Bouteille d'eau fraiche", rating: 5, reviews: 900, price: 2, unit: "1 bt", img: "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?w=400&q=80", category: "boissons" },
+    { id: 26, name: "Hotchocolate", desc: "Chocolat chaud reconfortant", rating: 5, reviews: 380, price: 8, unit: "1 tasse", img: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=400&q=80", category: "boissons" },
+    { id: 27, name: "Couscous", desc: "Couscous traditionnel aux legumes", rating: 5, reviews: 1050, price: 20, unit: "1 plat", img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&q=80", category: "special" },
+    { id: 28, name: "Laben", desc: "Lait fermente frais", rating: 4, reviews: 880, price: 5, unit: "1 verre", img: "https://images.unsplash.com/photo-1556881286-fc6915169721?w=400&q=80", category: "special" }
 ];
 
 // ============ STATE ============
@@ -136,7 +147,7 @@ function renderProducts(products) {
                 <div class="prod-name">${p.name}</div>
                 <div class="prod-desc">${p.desc || ''}</div>
                 <div class="prod-price-row">
-                    <span class="prod-price">$${p.price.toFixed(2)}</span>
+                    <span class="prod-price">${p.price.toFixed(2)} DH</span>
                     <span class="prod-unit">/ ${p.unit || '1 pc'}</span>
                 </div>
             </div>
@@ -234,7 +245,7 @@ function updateInvoice() {
                 <img src="${item.img}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/52'">
                 <div class="inv-item-info">
                     <div class="inv-item-name">${item.name}</div>
-                    <div class="inv-item-price">$${(item.price * item.qty).toFixed(2)}</div>
+                    <div class="inv-item-price">${(item.price * item.qty).toFixed(2)} DH</div>
                 </div>
                 <div class="inv-item-qty">
                     <button class="inv-qty-btn plus" onclick="changeQty(${item.id}, 1)">+</button>
@@ -251,11 +262,11 @@ function updateInvoice() {
     const taxAmt = afterDiscount * 0.10;
     const totalAmt = afterDiscount + taxAmt;
 
-    sub.textContent = subtotal.toFixed(2) + ' MAD';
-    disc.textContent = '-' + discAmt.toFixed(2) + ' MAD';
+    sub.textContent = subtotal.toFixed(2) + ' DH';
+    disc.textContent = '-' + discAmt.toFixed(2) + ' DH';
     const taxEl = document.getElementById('invTax');
-    if (taxEl) taxEl.textContent = taxAmt.toFixed(2) + ' MAD';
-    total.textContent = totalAmt.toFixed(2) + ' MAD';
+    if (taxEl) taxEl.textContent = taxAmt.toFixed(2) + ' DH';
+    total.textContent = totalAmt.toFixed(2) + ' DH';
 }
 
 function applyPromo() {
@@ -319,10 +330,10 @@ function generateReceipt() {
         </tr>
     `).join('');
 
-    document.getElementById('rSub').textContent = subtotal.toFixed(2) + ' MAD';
-    document.getElementById('rDisc').textContent = discAmt.toFixed(2) + ' MAD';
-    document.getElementById('rTotal').textContent = total.toFixed(2) + ' MAD';
-    document.getElementById('rRecu').textContent = total.toFixed(2) + ' MAD';
+    document.getElementById('rSub').textContent = subtotal.toFixed(2) + ' DH';
+    document.getElementById('rDisc').textContent = discAmt.toFixed(2) + ' DH';
+    document.getElementById('rTotal').textContent = total.toFixed(2) + ' DH';
+    document.getElementById('rRecu').textContent = total.toFixed(2) + ' DH';
     document.getElementById('rHt').textContent = ht.toFixed(2);
     document.getElementById('rTva').textContent = tva.toFixed(2);
     document.getElementById('rTtc').textContent = total.toFixed(2);
@@ -473,7 +484,7 @@ function loadOrders(status, containerId) {
                             <div class="order-items-preview">${chips || '<span class="order-item-chip">—</span>'}</div>
                         </div>
                         <div class="order-card-right">
-                            <span class="order-total">${order.total_price} MAD</span>
+                            <span class="order-total">${order.total_price} DH</span>
                             <span class="status-badge ${order.status}">${statusLabel}</span>
                             ${cancelBtn}
                         </div>

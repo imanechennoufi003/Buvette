@@ -51,7 +51,7 @@
                         <input type="text" id="regName" placeholder="Nom d'utilisateur">
                     </div>
                     <div class="lp-input-group">
-                        <i class="fas fa-envelope"></i>
+                        <i class="fas fa-envelope"></i>£
                         <input type="email" id="regEmail" placeholder="Email">
                     </div>
                     <div class="lp-input-group">
@@ -81,10 +81,10 @@
                 <div class="lp-divider">ou continuer avec</div>
 
                 <div class="lp-social">
-                    <button class="lp-social-btn">
+                    <button class="lp-social-btn" onclick="window.location.href='https://www.facebook.com'">
                         <i class="fab fa-facebook-f" style="color:#1877f2"></i> Facebook
                     </button>
-                    <button class="lp-social-btn">
+                    <button class="lp-social-btn" onclick="window.location.href='https://accounts.google.com'">
                         <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="G" style="width:18px"> Google
                     </button>
                 </div>
@@ -159,29 +159,25 @@
                                 <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=100&q=80" alt=""></div>
                                 All
                             </button>
-                            <button class="cat-btn" onclick="filterCategory(this,'burger')">
+                            <button class="cat-btn" onclick="filterCategory(this,'plat')">
                                 <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=100&q=80" alt=""></div>
-                                Burger
+                                Plat Principal
                             </button>
-                            <button class="cat-btn" onclick="filterCategory(this,'pizza')">
-                                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=100&q=80" alt=""></div>
-                                Pizza
-                            </button>
-                            <button class="cat-btn" onclick="filterCategory(this,'chicken')">
-                                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=100&q=80" alt=""></div>
-                                Chicken
-                            </button>
-                            <button class="cat-btn" onclick="filterCategory(this,'fries')">
-                                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?w=100&q=80" alt=""></div>
-                                Frites
-                            </button>
-                            <button class="cat-btn" onclick="filterCategory(this,'drink')">
-                                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=100&q=80" alt=""></div>
-                                Boisson
-                            </button>
-                            <button class="cat-btn" onclick="filterCategory(this,'donut')">
+                            <button class="cat-btn" onclick="filterCategory(this,'desert')">
                                 <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?w=100&q=80" alt=""></div>
-                                Dessert
+                                Desert
+                            </button>
+                            <button class="cat-btn" onclick="filterCategory(this,'fruits')">
+                                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=100&q=80" alt=""></div>
+                                Bol Fruits
+                            </button>
+                            <button class="cat-btn" onclick="filterCategory(this,'boissons')">
+                                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?w=100&q=80" alt=""></div>
+                                Boissans
+                            </button>
+                            <button class="cat-btn" onclick="filterCategory(this,'special')">
+                                <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=100&q=80" alt=""></div>
+                                Menu Spécial
                             </button>
                         </div>
                     </section>
@@ -474,6 +470,7 @@
                 </div>
             </main>
 
+
             <!-- Right – Current Order Panel -->
             <aside class="invoice-panel">
                 <div class="invoice-panel-header">
@@ -488,13 +485,13 @@
                     <button onclick="applyPromo()">OK</button>
                 </div>
                 <div class="pay-summary">
-                    <div class="inv-row"><span>Subtotal</span><span id="invSub">0.00 MAD</span></div>
-                    <div class="inv-row discount"><span>Discount sales</span><span id="invDisc">-0.00 MAD</span></div>
-                    <div class="inv-row"><span>Total sales tax</span><span id="invTax">0.00 MAD</span></div>
+                    <div class="inv-row"><span>Subtotal</span><span id="invSub">0.00 DH</span></div>
+                    <div class="inv-row discount"><span>Discount sales</span><span id="invDisc">-0.00 DH</span></div>
+                    <div class="inv-row"><span>Total sales tax</span><span id="invTax">0.00 DH</span></div>
                 </div>
                 <div class="pay-total-row">
                     <span>Total</span>
-                    <span id="invTotal">0.00 MAD</span>
+                    <span id="invTotal">0.00 DH</span>
                 </div>
                 <div class="pay-method">
                     <h4>Payment Method</h4>
@@ -616,8 +613,8 @@
                 <div class="ticket-header">
                     <h3>MA CARTE DE FIDELITE</h3>
                     <p>CONTRE LA VIE CHERE</p>
-                    <p>CASABLANCA - MAROC</p>
-                    <p>TEL: 06 00 00 00 00</p>
+                    <p>SIDI BENNOUR - MAROC</p>
+                    <p>TEL: 06 57 92 02 02</p>
                 </div>
 
                 <div class="ticket-meta">
@@ -640,11 +637,11 @@
                 </table>
 
                 <div class="ticket-totals">
-                    <div class="tot-row"><span>SOUS-TOTAL:</span><span id="rSub">0.00 MAD</span></div>
-                    <div class="tot-row"><span>REMISE:</span><span id="rDisc">0.00 MAD</span></div>
-                    <div class="tot-row bold-row"><span>TOTAL:</span><span id="rTotal">0.00 MAD</span></div>
-                    <div class="tot-row"><span>REÇU:</span><span id="rRecu">0.00 MAD</span></div>
-                    <div class="tot-row"><span>RENDU:</span><span>0.00 MAD</span></div>
+                    <div class="tot-row"><span>SOUS-TOTAL:</span><span id="rSub">0.00 DH</span></div>
+                    <div class="tot-row"><span>REMISE:</span><span id="rDisc">0.00 DH</span></div>
+                    <div class="tot-row bold-row"><span>TOTAL:</span><span id="rTotal">0.00 DH</span></div>
+                    <div class="tot-row"><span>REÇU:</span><span id="rRecu">0.00 DH</span></div>
+                    <div class="tot-row"><span>RENDU:</span><span>0.00 DH</span></div>
                 </div>
 
                 <div class="ticket-tva">
